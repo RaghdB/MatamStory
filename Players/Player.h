@@ -48,4 +48,12 @@ public:
      * @return - coins of the player
     */
     int getCoins() const;
+private:
+    string name;
+    int level;
+    unsigned int force;
+    unsigned int currentHP;
+    unsigned int maxHP;
+    unsigned int coins;
+
 };
