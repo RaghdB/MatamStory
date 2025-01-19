@@ -2,7 +2,8 @@
 #pragma once
 
 #include <string>
-
+#include "Job.h"
+#include "Character.h"
 using std::string;
 
 class Player {
@@ -56,4 +57,6 @@ private:
     unsigned int maxHP;
     unsigned int coins;
 
+    Job job;
+    Character character;
 };
