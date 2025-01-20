@@ -23,3 +23,14 @@ void Warrior::setInitValues(unsigned int &level, unsigned int &force, unsigned i
     maxHP = 150;
     currentHP = maxHP;
 }
+
+std::string Warrior::getJobName() const {
+    return "Warrior";
+}
+
+std::string Archer::getJobName() const {
+    return "Archer";
+}
+std::string Magician::getJobName() const {
+    return "Magician";
+}

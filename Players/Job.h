@@ -4,14 +4,12 @@
 #include <string>
 
 class Job {
+    std::string jobName;
 public:
     virtual ~Job() = default;
 
-    virtual int getMaxHP() const;
-
     virtual int getCombatPower(int force, int level) const;
-
-    virtual bool isRanged() const;
+    virtual std::string getJobName() const;
 
     virtual void setInitValues(unsigned int &level, unsigned int &force, unsigned int &currentHP,
                                unsigned int &maxHP, unsigned int &coins) const;
@@ -24,6 +22,7 @@ class Archer : public Job {
 public:
 void setInitValues(unsigned int &level, unsigned int &force, unsigned int &currentHP,
                             unsigned int &maxHP, unsigned int &coins) const override;
+    std::string getJobName() const override;
 };
 
 class Warrior : public Job {
@@ -31,4 +30,10 @@ public:
     int getCombatPower(int force, int level) const override;
     void setInitValues(unsigned int &level, unsigned int &force, unsigned int &currentHP,
                             unsigned int &maxHP, unsigned int &coins) const override;
+    std::string getJobName() const override;
+};
+
+class Magician : public Job {
+public:
+    std::string getJobName() const override;
 };

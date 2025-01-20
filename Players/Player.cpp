@@ -29,3 +29,13 @@ int Player::getCoins() const
 {
     return coins;
 }
+
+/**
+ * Gets the description of the player
+ *
+ * @return - description of the player
+ */
+string Player::getDescription() const {
+    return name + ", " + job.getJobName() + " with " + character.getCharacterName() +
+           " character (level " + std::to_string(level) + ", force " + std::to_string(force) + ")";
+}
