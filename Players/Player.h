@@ -9,7 +9,9 @@ using std::string;
 class Player {
 public:
 
-    
+    int getMaxHP() const; // THIS NEEDS TO BE DELETED I THINK
+    void STATS_TEST() const;// THIS NEEDS TO BE DELETED after testing.
+
     /**
      * Gets the description of the player
      *
@@ -51,8 +53,8 @@ public:
      * @return - coins of the player
     */
     int getCoins() const;
+Player(string name, Job *job, Character *character);
 private:
-    Player(string name, Job &job, Character &character);
     string name;
     unsigned level;
     unsigned int force;
@@ -60,8 +62,9 @@ private:
     unsigned int maxHP;
     unsigned int coins;
 
-    Job job;
-    // std::unique_ptr<Job> job; // Pointer to the current strategy
+    // Job job;
+    std::unique_ptr<Job> job; // Pointer to the current strategy
+    std::unique_ptr<Character> character; // Pointer to the current strategy
 
-    Character character;
+    // Character character;
 };
