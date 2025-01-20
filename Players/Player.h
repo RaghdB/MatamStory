@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include <string>
@@ -8,9 +7,8 @@ using std::string;
 
 class Player {
 public:
-
     int getMaxHP() const; // THIS NEEDS TO BE DELETED I THINK
-    void STATS_TEST() const;// THIS NEEDS TO BE DELETED after testing.
+    void STATS_TEST() const; // THIS NEEDS TO BE DELETED after testing.
 
     /**
      * Gets the description of the player
@@ -53,7 +51,9 @@ public:
      * @return - coins of the player
     */
     int getCoins() const;
-Player(string name, Job *job, Character *character);
+
+    Player(string name, Job *job, Character *character);
+
 private:
     string name;
     unsigned level;

@@ -4,6 +4,7 @@
 class Character {
 public:
     virtual std::string getCharacterName() const;
+
     virtual ~Character() = default;
 };
 

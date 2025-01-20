@@ -14,12 +14,12 @@ void Job::setInitValues(unsigned int &level, unsigned int &force, unsigned int &
 }
 
 void Archer::setInitValues(unsigned int &level, unsigned int &force, unsigned int &currentHP,
-                        unsigned int &maxHP, unsigned int &coins) const {
+                           unsigned int &maxHP, unsigned int &coins) const {
     coins = 20;
 }
 
 void Warrior::setInitValues(unsigned int &level, unsigned int &force, unsigned int &currentHP,
-                        unsigned int &maxHP, unsigned int &coins) const {
+                            unsigned int &maxHP, unsigned int &coins) const {
     maxHP = 150;
     currentHP = maxHP;
 }
@@ -31,9 +31,11 @@ std::string Warrior::getJobName() const {
 std::string Archer::getJobName() const {
     return "Archer";
 }
+
 std::string Magician::getJobName() const {
     return "Magician";
 }
+
 std::string Job::getJobName() const {
     return "No Job Set";
 }
