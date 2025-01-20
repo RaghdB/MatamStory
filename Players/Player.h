@@ -8,6 +8,7 @@ using std::string;
 
 class Player {
 public:
+
     /**
      * Gets the description of the player
      *
@@ -50,13 +51,16 @@ public:
     */
     int getCoins() const;
 private:
+    Player(string name, Job &job, Character &character);
     string name;
-    int level;
+    unsigned level;
     unsigned int force;
     unsigned int currentHP;
     unsigned int maxHP;
     unsigned int coins;
 
     Job job;
+    // std::unique_ptr<Job> job; // Pointer to the current strategy
+
     Character character;
 };

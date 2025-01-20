@@ -1,14 +1,34 @@
 #pragma once
-
+#include <iostream>
+#include <memory>
+#include <string>
 
 class Job {
-
 public:
+    virtual ~Job() = default;
 
+    virtual int getMaxHP() const;
 
+    virtual int getCombatPower(int force, int level) const;
 
+    virtual bool isRanged() const;
+
+    virtual void setInitValues(unsigned int &level, unsigned int &force, unsigned int &currentHP,
+                               unsigned int &maxHP, unsigned int &coins) const;
 
 private:
+};
 
 
+class Archer : public Job {
+public:
+void setInitValues(unsigned int &level, unsigned int &force, unsigned int &currentHP,
+                            unsigned int &maxHP, unsigned int &coins) const override;
+};
+
+class Warrior : public Job {
+public:
+    int getCombatPower(int force, int level) const override;
+    void setInitValues(unsigned int &level, unsigned int &force, unsigned int &currentHP,
+                            unsigned int &maxHP, unsigned int &coins) const override;
 };
