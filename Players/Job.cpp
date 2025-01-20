@@ -34,3 +34,6 @@ std::string Archer::getJobName() const {
 std::string Magician::getJobName() const {
     return "Magician";
 }
+std::string Job::getJobName() const {
+    return "No Job Set";
+}

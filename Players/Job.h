@@ -4,7 +4,6 @@
 #include <string>
 
 class Job {
-    std::string jobName;
 public:
     virtual ~Job() = default;
 
