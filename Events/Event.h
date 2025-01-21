@@ -13,6 +13,7 @@ public:
     virtual string getDescription() const = 0;
 
     //might need to change to smart ptr
-    virtual void applyEvent(Player *player) const = 0;
+    virtual void applyEvent(std::shared_ptr<Player> player) const = 0;
+
     virtual ~Event() {};
 };

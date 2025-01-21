@@ -9,6 +9,7 @@ class Encounter : public Event {
     unsigned int damage;
 protected:    
     virtual string getDescription() const override;
+    virtual void applyEvent(std::shared_ptr<Player> player) const;
 };
 
 
