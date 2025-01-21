@@ -7,6 +7,8 @@ class Job {
 public:
     virtual ~Job() = default;
 
+
+    //maybe should get player object and use the getters
     virtual int getCombatPower(int force, int level) const;
 
     virtual std::string getJobName() const;
