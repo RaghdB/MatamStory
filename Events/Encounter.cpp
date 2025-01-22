@@ -32,5 +32,17 @@ Encounter::Encounter(int combatPower, int loot, int damage) : combatPower(combat
                                                               damage(damage) {
 }
 
+void Encounter::applyEvent(std::shared_ptr<Player> player) const{
+    if (player->getCombatPower()> this->combatPower) {
+        player->winRound(this->loot);
+        // PRINT ??!!
+    }
+    else {
+        player->loseRound(this->damage);
+        // PRINT ??!!
+
+    }
+}
+
 Slime::Slime(int combatPower, int loot, int damage) : Encounter(combatPower, loot, damage) {
 }

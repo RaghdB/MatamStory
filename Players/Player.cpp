@@ -1,7 +1,8 @@
 #include "Player.h"
 #include "Job.h"
 Player::Player(string name, Job *job, Character *character)
-    : name(name), level(defaultLevel), force(defaultForce), currentHP(defaultMaxHP), maxHP(defaultMaxHP), coins(defaultCoins), job(job),
+    : name(name), level(defaultLevel), force(defaultForce), currentHP(defaultMaxHP),
+      maxHP(defaultMaxHP), coins(defaultCoins), job(job),
       character(character) {
     job->setInitValues(level, force, currentHP, maxHP, coins);
 }
@@ -13,7 +14,6 @@ string Player::getName() const {
 int Player::getLevel() const {
     return level;
 }
-
 int Player::getForce() const {
     return force;
 }
@@ -21,9 +21,12 @@ int Player::getForce() const {
 int Player::getHealthPoints() const {
     return currentHP;
 }
-
+int Player::Add2HealthPoints(int HP) {
+    this->currentHP += HP;
+}
 int Player::getMaxHP() const // THIS NEEDS TO BE DELETED I THINK
-{ // THIS NEEDS TO BE DELETED I THINK
+{
+    // THIS NEEDS TO BE DELETED I THINK
     // THIS NEEDS TO BE DELETED I THINK
     return maxHP; // THIS NEEDS TO BE DELETED I THINK
 } // THIS NEEDS TO BE DELETED I THINK
@@ -63,6 +66,36 @@ string Player::getDescription() const
 {
     return name + ", " + this->job->getJobName() + " with " + this->character->getCharacterName() +
            " character (level " + std::to_string(level) + ", force " + std::to_string(force) + ")";
+}
+
+int Player::getCombatPower() const {
+    return this->job->getCombatPower(this->getForce(), this->getLevel());
+}
+
+void Player::winRound(int loot) {
+    levelUp();
+    earn(loot);
+    // print function here maybe?
+}
+
+void Player::levelUp() {
+    this->level++;
+}
+
+void Player::loseRound(int damage) {
+    loseHP(damage);
+}
+
+void Player::loseHP(int damage) {
+    this->currentHP -= damage;
+
+    if (this->currentHP < 0) {
+        this->currentHP = 0;
+    }
+}
+
+void Player::earn(int loot) {
+    this->coins += loot;
 }
 
 void Player::STATS_TEST() const {

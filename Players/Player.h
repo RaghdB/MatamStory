@@ -44,14 +44,25 @@ public:
      * @return - health points of the player
     */
     int getHealthPoints() const;
-    
+
     /**
      * Gets the amount of coins the player has
      *
      * @return - coins of the player
     */
-
     int getCoins() const;
+
+    int getCombatPower() const;
+
+    void winRound(int loot);
+
+    void levelUp();
+    void loseRound(int damage);
+    void loseHP(int damage);
+
+    void earn(int loot);
+
+
     //----------------------------
     void setForce(int force);
     void setHP(int hp);

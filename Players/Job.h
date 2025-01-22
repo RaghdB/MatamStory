@@ -22,6 +22,8 @@ public:
 
 protected:
     static const int SOLAR_FORCE_AMOUNT = 1;
+    virtual void winRound(Player* player);
+private:
 };
 
 

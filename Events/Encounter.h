@@ -15,6 +15,8 @@ protected:
 
 public:
     Encounter(int combatPower, int loot, int damage);
+    void applyEvent(std::shared_ptr<Player> player) const override;
+
 };
 
 
