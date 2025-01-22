@@ -1,10 +1,8 @@
-
 #include "MatamStory.h"
 
 #include "Utilities.h"
 
-MatamStory::MatamStory(std::istream& eventsStream, std::istream& playersStream) {
-
+MatamStory::MatamStory(std::istream &eventsStream, std::istream &playersStream) {
     /*===== TODO: Open and read events file =====*/
 
     /*==========================================*/
@@ -18,8 +16,7 @@ MatamStory::MatamStory(std::istream& eventsStream, std::istream& playersStream) 
     this->m_turnIndex = 1;
 }
 
-void MatamStory::playTurn(Player& player) {
-
+void MatamStory::playTurn(Player &player) {
     /**
      * Steps to implement (there may be more, depending on your design):
      * 1. Get the next event from the events list
@@ -32,7 +29,6 @@ void MatamStory::playTurn(Player& player) {
 }
 
 void MatamStory::playRound() {
-
     printRoundStart();
 
     /*===== TODO: Play a turn for each player =====*/
@@ -71,4 +67,40 @@ void MatamStory::play() {
     /*===== TODO: Print either a "winner" message or "no winner" message =====*/
 
     /*========================================================================*/
+}
+
+
+Character *PlayerFactory::getCharacter(const string &character) {
+    if (character == "Responsible") {
+        return new Responsible();
+    } else if (character == "RiskTaking") {
+        return new RiskTaking();
+    }
+    return nullptr;
+}
+
+Job *PlayerFactory::getJob(const string &jobType) {
+    if (jobType == "Warrior") {
+        return new Warrior();
+    } else if (jobType == "Archer") {
+        return new Archer();
+    } else if (jobType == "Magician") {
+        return new Magician();
+    }
+    return nullptr;
+}
+
+// Player PlayerFactory::create() {
+//     Character *c1 = PlayerFactory::getCharacter(this->character);
+//     Job *j1 = PlayerFactory::getJob(this->jobType);
+//     return Player(this->playerName, j1, c1);
+// }
+
+Player PlayerFactory::create(const string& playerName, const string& jobType, const string& character) {
+    Character *c1 = PlayerFactory::getCharacter(character);
+    Job *j1 = PlayerFactory::getJob(jobType);
+    return Player(playerName, j1, c1);
+}
+PlayerFactory::PlayerFactory(string name, string job, string character):  playerName(name), jobType(job), character(character) {
+    create(name, jobType, character);
 }

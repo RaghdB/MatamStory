@@ -7,28 +7,34 @@ class Encounter : public Event {
     unsigned int combatPower;
     unsigned int loot;
     unsigned int damage;
-protected:    
+
+protected:
     virtual string getDescription() const override;
-    virtual void applyEvent(std::shared_ptr<Player> player) const;
+
+    // virtual void applyEvent(std::shared_ptr<Player> player) const;
+
+public:
+    Encounter(int combatPower, int loot, int damage);
 };
 
 
-class Pack : public Encounter{
+class Pack : public Encounter {
     int members;
-    virtual string getDescription() const override;
-};
-
-class Snail : public Encounter{
 
     virtual string getDescription() const override;
 };
 
-class Slime : public Encounter{
-
+class Snail : public Encounter {
     virtual string getDescription() const override;
 };
 
-class Balrog : public Encounter{
+class Slime : public Encounter {
+public:
+    virtual string getDescription() const override;
 
+    Slime(int combatPower, int loot, int damage);
+};
+
+class Balrog : public Encounter {
     virtual string getDescription() const override;
 };

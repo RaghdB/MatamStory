@@ -55,6 +55,12 @@ public:
     Player(string name, Job *job, Character *character);
 
 private:
+    int const defaultLevel = 1;
+    int const defaultForce = 5;
+    int const defaultMaxHP = 100;
+    int const defaultCoins = 10;
+
+
     string name;
     unsigned level;
     unsigned int force;
@@ -65,6 +71,5 @@ private:
     // Job job;
     std::unique_ptr<Job> job; // Pointer to the current strategy
     std::unique_ptr<Character> character; // Pointer to the current strategy
-
     // Character character;
 };

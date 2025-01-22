@@ -1,7 +1,7 @@
 #include "Player.h"
 
 Player::Player(string name, Job *job, Character *character)
-    : name(name), level(1), force(5), currentHP(100), maxHP(100), coins(10), job(job),
+    : name(name), level(defaultLevel), force(defaultForce), currentHP(defaultMaxHP), maxHP(defaultMaxHP), coins(defaultCoins), job(job),
       character(character) {
     job->setInitValues(level, force, currentHP, maxHP, coins);
 }
@@ -23,7 +23,7 @@ int Player::getHealthPoints() const {
 }
 
 int Player::getMaxHP() const // THIS NEEDS TO BE DELETED I THINK
-{
+{ // THIS NEEDS TO BE DELETED I THINK
     // THIS NEEDS TO BE DELETED I THINK
     return maxHP; // THIS NEEDS TO BE DELETED I THINK
 } // THIS NEEDS TO BE DELETED I THINK
