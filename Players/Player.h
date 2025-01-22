@@ -45,6 +45,7 @@ public:
     */
     int getHealthPoints() const;
 
+
     /**
      * Gets the amount of coins the player has
      *
@@ -54,13 +55,13 @@ public:
 
     int getCombatPower() const;
 
-    void winRound(int loot);
+    void winTurn(unsigned loot);
 
     void levelUp();
-    void loseRound(int damage);
-    void loseHP(int damage);
+    void loseTurn(unsigned damage);
+    void loseHP(unsigned damage);
 
-    void earn(int loot);
+    void earn(unsigned loot);
 
 
     //----------------------------
@@ -79,7 +80,7 @@ private:
 
 
     string name;
-    unsigned level;
+    unsigned int level;
     unsigned int force;
     unsigned int currentHP;
     unsigned int maxHP;

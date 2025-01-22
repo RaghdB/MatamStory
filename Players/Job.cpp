@@ -51,3 +51,14 @@ void Magician::solarEclipse(Player *player) const{
 std::string Job::getJobName() const {
     return "No Job Set";
 }
+
+void Job::winTurn(Player* player, int loot) {
+    player->levelUp();
+    player->earn(loot);
+}
+
+void Warrior::winTurn(Player* player, int loot) override {
+    player->levelUp();
+    player->earn(loot);
+    player->loseHP(hpLossPerTurn);
+}

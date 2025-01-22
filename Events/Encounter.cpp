@@ -32,17 +32,22 @@ Encounter::Encounter(int combatPower, int loot, int damage) : combatPower(combat
                                                               damage(damage) {
 }
 
-void Encounter::applyEvent(std::shared_ptr<Player> player) const{
-    if (player->getCombatPower()> this->combatPower) {
-        player->winRound(this->loot);
-        // PRINT ??!!
-    }
-    else {
-        player->loseRound(this->damage);
-        // PRINT ??!!
-
+void Encounter::applyEvent(std::shared_ptr<Player> player) {
+    if (player->getCombatPower() > this->combatPower) {
+        player->winTurn(this->loot); // PRINT IN WIN TURN!!!!!
+    } else {
+        player->loseTurn(this->damage); // PRINT IN LOSE TURN!!!!!
     }
 }
 
 Slime::Slime(int combatPower, int loot, int damage) : Encounter(combatPower, loot, damage) {
+}
+
+void Balrog::applyEvent(std::shared_ptr<Player> player) override {
+    Encounter::applyEvent(player);
+    this->buff(BALROG_BUFF);
+}
+
+void Encounter::buff(int buff) {
+    this->combatPower += buff;
 }
