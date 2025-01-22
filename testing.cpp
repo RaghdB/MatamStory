@@ -18,9 +18,9 @@ using std::ifstream;
 int main() {
 
     Player p1("Frank",new Warrior(), new RiskTaking());
-    // PlayerFactory factory("Sinatra", "Magician", "Responsible");
-    // Player p2 = factory.create();
-    Player p2 = PlayerFactory::create("Sinatra", "Magician", "Responsible");
+    PlayerFactory factory("Sinatra", "Magician", "Responsible");
+    Player p2 = factory.create();
+    // Player p2 = PlayerFactory::create("Sinatra", "Magician", "Responsible");
 
     // Player p3("Halloun  ",new Archer(), new RiskTaking());
     // Slime raghd(100,2,6);

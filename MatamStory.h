@@ -62,7 +62,7 @@ class PlayerFactory{
     public:
     PlayerFactory(string playerName, string jobType, string character);
     // Player create();
-    static Player create(const string& playerName, const string& jobType, const string& character);
+    Player create();
     static Character* getCharacter(const string &character);
     static Job* getJob(const string &jobType);
 };

@@ -90,17 +90,17 @@ Job *PlayerFactory::getJob(const string &jobType) {
     return nullptr;
 }
 
-// Player PlayerFactory::create() {
-//     Character *c1 = PlayerFactory::getCharacter(this->character);
-//     Job *j1 = PlayerFactory::getJob(this->jobType);
-//     return Player(this->playerName, j1, c1);
-// }
-
-Player PlayerFactory::create(const string& playerName, const string& jobType, const string& character) {
-    Character *c1 = PlayerFactory::getCharacter(character);
-    Job *j1 = PlayerFactory::getJob(jobType);
-    return Player(playerName, j1, c1);
+Player PlayerFactory::create() {
+    Character *c1 = PlayerFactory::getCharacter(this->character);
+    Job *j1 = PlayerFactory::getJob(this->jobType);
+    return Player(this->playerName, j1, c1);
 }
+
+// Player PlayerFactory::create(const string& playerName, const string& jobType, const string& character) {
+    // Character *c1 = PlayerFactory::getCharacter(character);
+    // Job *j1 = PlayerFactory::getJob(jobType);
+    // return Player(playerName, j1, c1);
+// }
 PlayerFactory::PlayerFactory(string name, string job, string character):  playerName(name), jobType(job), character(character) {
-    create(name, jobType, character);
+    create();
 }
