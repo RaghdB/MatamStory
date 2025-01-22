@@ -58,7 +58,7 @@ class PlayerFactory{
     string playerName;
     string jobType;
     string character;
-
+    //test commit
     public:
     PlayerFactory(string playerName, string jobType, string character);
     // Player create();
