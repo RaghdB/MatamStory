@@ -36,6 +36,14 @@ void Player::setForce(int force){
     this->force = force;
 }
 
+void Player::setHP(int hp){
+    this->currentHP = hp;
+}
+
+void Player::setCoins(int coins){
+    this->coins = coins;
+}
+
 void Player::solarEclipse()
 {
     this->job->solarEclipse(this);
@@ -46,7 +54,13 @@ void Player::solarEclipse()
  *
  * @return - description of the player
  */
-string Player::getDescription() const {
+void Player::buyPotions(){
+
+    this->character->buyPotions(this);
+
+}
+string Player::getDescription() const
+{
     return name + ", " + this->job->getJobName() + " with " + this->character->getCharacterName() +
            " character (level " + std::to_string(level) + ", force " + std::to_string(force) + ")";
 }

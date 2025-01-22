@@ -4,16 +4,24 @@
 class Character {
 public:
     virtual std::string getCharacterName() const;
-
+    virtual void buyPotions(Player *player) const = 0;
     virtual ~Character() = default;
+
+
+protected:
+    static int const POTION_PRICE = 5;
+    static int const POTION = 10;
 };
 
 class Responsible : public Character {
 public:
     std::string getCharacterName() const override;
+    void buyPotions(Player *player) const;
 };
 
 class RiskTaking : public Character {
 public:
     std::string getCharacterName() const override;
+
+    void buyPotions(Player *player) const;
 };

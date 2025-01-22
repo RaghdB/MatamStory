@@ -54,8 +54,10 @@ public:
     int getCoins() const;
     //----------------------------
     void setForce(int force);
+    void setHP(int hp);
+    void setCoins(int coins);
     void solarEclipse();
-
+    void buyPotions();
     Player(string name, Job *job, Character *character);
 
 private:
