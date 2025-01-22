@@ -1,5 +1,5 @@
 #include "Player.h"
-
+#include "Job.h"
 Player::Player(string name, Job *job, Character *character)
     : name(name), level(defaultLevel), force(defaultForce), currentHP(defaultMaxHP), maxHP(defaultMaxHP), coins(defaultCoins), job(job),
       character(character) {
@@ -30,6 +30,15 @@ int Player::getMaxHP() const // THIS NEEDS TO BE DELETED I THINK
 
 int Player::getCoins() const {
     return coins;
+}
+
+void Player::setForce(int force){
+    this->force = force;
+}
+
+void Player::solarEclipse()
+{
+    this->job->solarEclipse(this);
 }
 
 /**

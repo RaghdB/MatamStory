@@ -44,13 +44,17 @@ public:
      * @return - health points of the player
     */
     int getHealthPoints() const;
-
+    
     /**
      * Gets the amount of coins the player has
      *
      * @return - coins of the player
     */
+
     int getCoins() const;
+    //----------------------------
+    void setForce(int force);
+    void solarEclipse();
 
     Player(string name, Job *job, Character *character);
 

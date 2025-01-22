@@ -1,5 +1,5 @@
 #include "Job.h"
-
+#include "Player.h"
 
 int Job::getCombatPower(int force, int level) const {
     return force + level;
@@ -28,12 +28,24 @@ std::string Warrior::getJobName() const {
     return "Warrior";
 }
 
+void Warrior::solarEclipse(Player *player) const{
+    player->setForce(player->getForce() - Job::SOLAR_FORCE_AMOUNT);
+}
+
 std::string Archer::getJobName() const {
     return "Archer";
 }
 
+void Archer::solarEclipse(Player *player) const{
+    player->setForce(player->getForce() - Job::SOLAR_FORCE_AMOUNT);
+}
+
 std::string Magician::getJobName() const {
     return "Magician";
+}
+
+void Magician::solarEclipse(Player *player) const{
+    player->setForce(player->getForce() + Job::SOLAR_FORCE_AMOUNT);
 }
 
 std::string Job::getJobName() const {
