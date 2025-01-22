@@ -5,20 +5,25 @@
 
 #include "Players/Player.h"
 #include "Events/Event.h"
-
-
+#include <memory>
+#include <deque>
+#include <map>
+using namespace std;
 class MatamStory{
 private:
     unsigned int m_turnIndex;
+    deque<shared_ptr<Player>> players;
+    deque<unique_ptr<Event>> events;
+    map<int, shared_ptr<Player>> leaderBoard;
 
-    /**
-     * Playes a single turn for a player
-     *
-     * @param player - the player to play the turn for
-     *
-     * @return - void
-    */
-    void playTurn(Player& player);
+        /**
+         * Playes a single turn for a player
+         *
+         * @param player - the player to play the turn for
+         *
+         * @return - void
+         */
+        void playTurn(Player &player);
 
     /**
      * Plays a single round of the game
