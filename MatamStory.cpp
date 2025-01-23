@@ -8,8 +8,8 @@
 #include <sstream>
 #include <deque>
 #include <stdexcept>
-
-
+#include "SpecialEvent.h"
+#include "Encounter.h"
 
  bool MatamStory::isValidCharacter(const std::string &character)
  {
@@ -250,4 +250,33 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(const string &player
     }
 
     return resultQ;
+}
+
+EventFactory::EventFactory(const string &eventName) : eventName(eventName)
+{
+}
+
+std::unique_ptr<Event> EventFactory::create(){
+
+    if (this->eventName == "PotionsMerchant") {
+        return make_unique<PotionsMerchant>();
+    }
+
+    if (this->eventName == "SolarEclipse"){
+        return make_unique<SolarEclipse>();
+    }
+
+    if (this->eventName == "Snail"){
+        return make_unique<Snail>(SNAIL_POWER,SNAIL_LOOT,SNAIL_DMG);
+    }
+
+    if (this->eventName == "Slime"){
+        return make_unique<Slime>(SLIME_POWER,SLIME_LOOT,SLIME_DMG);
+    }
+    
+    if (this->eventName == "Balrog"){
+        return make_unique<Slime>(BALROG_POWER, BALROG_LOOT, BALROG_DMG);
+    }
+
+    return nullptr;
 }

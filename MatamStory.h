@@ -100,3 +100,30 @@ public:
 
 
 };
+
+
+class EventFactory{
+
+public:
+    EventFactory(const string &eventName);
+    std::unique_ptr<Event> create();
+
+
+private:
+
+    string eventName;
+
+    //unsigned ??
+    //--------------------------
+    static const int SNAIL_POWER = 5;
+    static const int SNAIL_LOOT = 2;
+    static const int SNAIL_DMG = 10;
+    //--------------------------
+    static const int SLIME_POWER = 12;
+    static const int SLIME_LOOT = 5;
+    static const int SLIME_DMG = 25;
+    //-----------------------------
+    static const int BALROG_POWER = 15;
+    static const int BALROG_LOOT = 100;
+    static const int BALROG_DMG = 9001;
+};
