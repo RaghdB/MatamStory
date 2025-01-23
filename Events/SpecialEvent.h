@@ -12,9 +12,16 @@ class SolarEclipse : public SpecialEvent{
     virtual void applyEvent(std::shared_ptr<Player> player) const override;
     virtual string getDescription() const override;
 
+public:
+    SolarEclipse() = default;
+    
+
 };
 
 class PotionsMerchant : public SpecialEvent{
     virtual void applyEvent(std::shared_ptr<Player> player) const override;
     virtual string getDescription() const override;
+
+public:
+    PotionsMerchant() = default;
 };

@@ -13,18 +13,28 @@ string Pack::getDescription() const {
     return "Pack of " + to_string(this->members) + " members " + Encounter::getDescription();
 }
 
-
-string Snail::getDescription() const {
-    return "Snail " + Encounter::getDescription();
+Pack::Pack(int combatPower, int loot, int damage, int members): Encounter(combatPower,loot,damage)
+    , members(members){
 }
 
+Snail::Snail(int combatPower, int loot, int damage) : Encounter(combatPower, loot, damage)
+{
+}
+
+string Snail::getDescription() const
+{
+    return "Snail " + Encounter::getDescription();
+}
 
 string Slime::getDescription() const {
     return "Slime " + Encounter::getDescription();
 }
 
+Balrog::Balrog(int combatPower, int loot, int damage) : Encounter(combatPower, loot, damage){
+}
 
-string Balrog::getDescription() const {
+string Balrog::getDescription() const
+{
     return "Balrog " + Encounter::getDescription();
 }
 
@@ -43,7 +53,7 @@ void Encounter::applyEvent(std::shared_ptr<Player> player) {
 Slime::Slime(int combatPower, int loot, int damage) : Encounter(combatPower, loot, damage) {
 }
 
-void Balrog::applyEvent(std::shared_ptr<Player> player) override {
+void Balrog::applyEvent(std::shared_ptr<Player> player){
     Encounter::applyEvent(player);
     this->buff(BALROG_BUFF);
 }

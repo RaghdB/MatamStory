@@ -20,12 +20,20 @@ public:
 
 
 class Pack : public Encounter {
-    int members;
 
+public:
+    Pack(int combatPower, int loot, int damage, int members);
+private:    
+    int members;
     virtual string getDescription() const override;
+
+
 };
 
 class Snail : public Encounter {
+
+public:
+    Snail(int combatPower, int loot, int damage);
     virtual string getDescription() const override;
 };
 
@@ -37,8 +45,12 @@ public:
 };
 
 class Balrog : public Encounter {
-    static const int BALROG_BUFF = 2;
+public:
+    Balrog(int combatPower, int loot, int damage);
     virtual string getDescription() const override;
     virtual void applyEvent(std::shared_ptr<Player> player) override;
+
+private:
+    static const int BALROG_BUFF = 2;
 
 };
