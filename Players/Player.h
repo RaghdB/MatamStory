@@ -1,8 +1,11 @@
 #pragma once
 
 #include <string>
-#include "Job.h"
-#include "Character.h"
+//#include "Job.h"
+class Job;
+//#include "Character.h"
+class Character;
+#include <memory>
 using std::string;
 
 class Player {

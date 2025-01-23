@@ -3,9 +3,16 @@
 #include <vector>
 #include "Utilities.h"
 #include <algorithm>
-bool MatamStory::isValidCharacter(const std::string &character)
-{
-    return (character == "Responsible" || character == "RiskTaking");
+#include "Players/Job.h"
+#include "Players/Character.h"
+#include <sstream>
+
+
+
+
+ bool MatamStory::isValidCharacter(const std::string &character)
+ {
+     return (character == "Responsible" || character == "RiskTaking");
 }
 bool MatamStory::isValidJob(const std::string &job)
 {
@@ -80,48 +87,49 @@ bool MatamStory::isGameOver() const {
     /*===================================================*/
 }
 
-/*bool MatamStory::isValidPlayersFile(const string &playersFile){
-
-
+bool MatamStory::isValidPlayersFile(const std::string &playersFile)
+{
     std::ifstream file(playersFile);
-    if (!file.is_open()){
+    if (!file.is_open())
+    {
         return false;
     }
-    std::string line;
-    while (std::getline(file, line)){
 
-        std::istringstream iss(line);
+    std::string line;
+    while (std::getline(file, line))
+    {
+        std::stringstream ss(line);
         std::string playerName, role, behavior;
 
-        if (!(iss >> playerName >> role >> behavior)){
-
+        if (!(ss >> playerName >> role >> behavior))
+        {
             return false;
         }
+
         std::string testStr;
-        if (iss >> testStr){
+        if (ss >> testStr)
+        {
             return false;
         }
 
-        if (!isValidPlayerName(playerName)){
-
+        if (!isValidPlayerName(playerName))
+        {
             return false;
         }
 
         if (!isValidJob(role))
         {
-
             return false;
         }
 
         if (!isValidCharacter(behavior))
         {
-
             return false;
         }
     }
 
     return true;
-}*/
+}
 
 void MatamStory::play() {
     printStartMessage();

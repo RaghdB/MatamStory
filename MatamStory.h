@@ -40,15 +40,29 @@ private:
     bool isGameOver() const;
 
     //----------------------------
+
+
+
     static bool isValidPlayersFile(const string &playersFile);
 
     static std::map<int, std::shared_ptr<Player>> initLeaderBoard(const std::deque<std::shared_ptr<Player>> &playerQueue);
-    void updateLeaderBoard();
 
-    static bool isValidCharacter(const std::string &character);
+
+
+    void updateLeaderBoard();
+    static bool EnglishCharChecker(int c);
+
+
+
+
+
+    //------------------------------------------
+    //might not make them
     static bool isValidJob(const std::string &job);
     static bool isValidPlayerName(const std::string &name);
-    static bool EnglishCharChecker(int c);
+    static bool isValidCharacter(const std::string &character);
+    //------------------------------------------
+
 public:
     /**
      * Constructor of MatamStory class
