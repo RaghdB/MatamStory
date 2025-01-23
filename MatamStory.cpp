@@ -361,10 +361,8 @@ std::map<int, std::shared_ptr<Player>> MatamStory::initLeaderBoard(const std::de
 
 std::deque<std::unique_ptr<Event>> MatamStory::initEvents(const string &cardsFile){
 
-    
     std::ifstream file(cardsFile);
-    if (!file.is_open())
-    {
+    if (!file.is_open()){
         throw std::runtime_error("file didnt open" + cardsFile);
     }
     std::vector<std::string> eventsVec = extractToVector(file);
@@ -373,6 +371,13 @@ std::deque<std::unique_ptr<Event>> MatamStory::initEvents(const string &cardsFil
     }
 
     std::deque<std::unique_ptr<Event>> resultDeque;
+
+    for (const string &event : eventsVec){
+
+        EventFactory eventFactory(event);
+        unique_ptr<Event> ev = eventFactory.create();
+        resultDeque.push_back(move(ev));
+    }
 
     return resultDeque;
 }
