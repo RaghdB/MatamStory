@@ -15,8 +15,6 @@ public:
 
     virtual std::string getJobName() const;
     virtual void winTurn(Player *player, int loot);
-    virtual void setInitValues(unsigned int &level, unsigned int &force, unsigned int &currentHP,
-                               unsigned int &maxHP, unsigned int &coins) const;
 
 
 
@@ -29,8 +27,7 @@ private:
 
 class Archer : public Job {
 public:
-    void setInitValues(unsigned int &level, unsigned int &force, unsigned int &currentHP,
-                       unsigned int &maxHP, unsigned int &coins) const override;
+ 
 
     std::string getJobName() const override;
     void solarEclipse(Player *player) const;
@@ -44,8 +41,7 @@ public:
     const int hpLossPerTurn = 10;
     int getCombatPower(int force, int level) const override;
 
-    void setInitValues(unsigned int &level, unsigned int &force, unsigned int &currentHP,
-                       unsigned int &maxHP, unsigned int &coins) const override;
+   
 
     std::string getJobName() const override;
     virtual void winTurn(Player* player, int loot) override;
