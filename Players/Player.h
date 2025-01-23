@@ -73,13 +73,14 @@ public:
     void setCoins(int coins);
     void solarEclipse();
     void buyPotions();
-    Player(string name, Job *job, Character *character);
+
+    //ctor.
+    Player(const std::string &name,
+           unsigned int maxHP, unsigned int coins, std::unique_ptr<Job> job, std::unique_ptr<Character> character);
 
 private:
-    int const defaultLevel = 1;
-    int const defaultForce = 5;
-    int const defaultMaxHP = 100;
-    int const defaultCoins = 10;
+    int const DEFAULT_LEVEL = 1;
+    int const DEFAULT_FORCE = 5;
 
 
     string name;

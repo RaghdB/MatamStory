@@ -1,11 +1,14 @@
 #include "Player.h"
 #include "Job.h"
 #include "Character.h"
-Player::Player(string name, Job *job, Character *character)
-    : name(name), level(defaultLevel), force(defaultForce), currentHP(defaultMaxHP),
-      maxHP(defaultMaxHP), coins(defaultCoins), job(job),
-      character(character) {
-    job->setInitValues(level, force, currentHP, maxHP, coins);
+
+Player::Player(const std::string &name,
+               unsigned int maxHP, unsigned int coins, std::unique_ptr<Job> job, std::unique_ptr<Character> character)
+    : name(name), currentHP(maxHP), maxHP(maxHP), coins(coins), job(std::move(job)), character(std::move(character))
+{
+
+    this->level = Player::DEFAULT_LEVEL;
+    this->force = Player::DEFAULT_FORCE;
 }
 
 string Player::getName() const {
