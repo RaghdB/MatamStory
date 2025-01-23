@@ -38,6 +38,143 @@ bool MatamStory::EnglishCharChecker(int c)
     return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
 }
 
+std::vector<std::string> MatamStory::extractToVector(std::ifstream &file){
+    
+    std::vector<std::string> result; 
+    std::string str;
+
+    while (file >> str){ 
+
+        result.push_back(str);
+
+    }
+
+    return result;
+}
+
+bool MatamStory::isEventsVecValid(std::vector<string> eventsVec){
+    
+
+    for (const std::string &word : eventsVec){
+
+        if (word == "Snail" || word == "Slime" || word == "Balrog" || word == "Pack"
+            || word == "SolarEclipse" || word == "PotionsMerchant"){
+                continue;
+        }
+
+        //if we reach this part of the code it means that the word must be the number of items in a pack
+        try{
+            if(std::stoi(word) < 2){
+
+                return false;
+
+            }
+        }catch(...){
+            return false;
+        }
+
+    }
+
+    if (!isNumberAfterPack(eventsVec)){
+        return false;
+    }
+
+    if(!packSize(eventsVec)){
+
+    }
+
+
+    return true;
+}
+
+bool MatamStory::isNumberAfterPack(std::vector<string> eventsVec)
+{
+    for (auto it = eventsVec.begin(); it != eventsVec.end(); ++it){
+        
+        if(*it == "Pack"){
+            it++;
+            if (it == eventsVec.end()){
+                return false;
+            }else{
+                try{
+                    std::stoi(*it);
+                }catch(...){
+                    return false;
+                }
+                it--;
+            }
+        }
+
+        try{
+            stoi(*it);
+            it--;
+            if(it == eventsVec.end()){
+                return false;
+            }else{
+                if(*it != "Pack"){
+                    return false;
+                }
+                it++;
+            }
+        }catch(...){
+            //not a number irreleant
+            continue;
+        }
+    }
+
+    return true;
+}
+// std::vector<std::string>::iterator &it
+bool MatamStory::packSize(std::vector<string> eventsVec){
+
+
+    for (auto it = eventsVec.begin(); it != eventsVec.end(); ++it){
+        if(*it == "Pack"){
+
+            if (!verifyPackSize(eventsVec, ++it)){
+                return false;
+            }
+            it--;
+        }
+    }
+    return true;
+}
+
+bool MatamStory::verifyPackSize(std::vector<string> eventsVec, std::vector<std::string>::iterator &it)
+{
+    int packSize = std::stoi(*it);
+    it++;
+    while (packSize)
+    {
+        if (it == eventsVec.end()){
+            return false; 
+        }
+            
+
+        if (*it == "SolarEclipse" || *it == "PotionsMerchant"){
+            return false;
+        }
+            
+
+        if (*it == "Pack"){
+            std::vector<std::string>::iterator next_it = it; 
+            if (!verifyPackSize(eventsVec, ++next_it)){
+                return false;
+            }
+                
+            it = next_it; 
+            --packSize;   
+            continue;
+        }
+
+        ++it; 
+        --packSize; 
+    }
+
+    return true;
+    
+}
+
 MatamStory::MatamStory(std::istream &eventsStream, std::istream &playersStream) {
     /*===== TODO: Open and read events file =====*/
 
@@ -220,6 +357,24 @@ std::map<int, std::shared_ptr<Player>> MatamStory::initLeaderBoard(const std::de
     // players.erase(players.begin(), players.end());
 
     return leaderBoard;
+}
+
+std::deque<std::unique_ptr<Event>> MatamStory::initEvents(const string &cardsFile){
+
+    
+    std::ifstream file(cardsFile);
+    if (!file.is_open())
+    {
+        throw std::runtime_error("file didnt open" + cardsFile);
+    }
+    std::vector<std::string> eventsVec = extractToVector(file);
+    if (!isEventsVecValid(eventsVec)){
+        throw std::runtime_error("Event input file is invalid");
+    }
+
+    std::deque<std::unique_ptr<Event>> resultDeque;
+
+    return resultDeque;
 }
 
 std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(const string &playersFile)

@@ -47,7 +47,8 @@ private:
 
     
     static std::map<int, std::shared_ptr<Player>> initLeaderBoard(const std::deque<std::shared_ptr<Player>> &playerQueue);
-    
+
+    static std::deque<std::unique_ptr<Event>> initEvents(const string &cardsFile);
 
     static std::deque<std::shared_ptr<Player>> initPlayers(const string &playersFile);
 
@@ -58,6 +59,13 @@ private:
     static bool isValidPlayerName(const std::string &name);
     static bool isValidCharacter(const std::string &character);
     static bool EnglishCharChecker(int c);
+
+    static std::vector<std::string> extractToVector(std::ifstream& file);
+
+    static bool isEventsVecValid(std::vector<string> eventsVec);
+    static bool isNumberAfterPack(std::vector<string> eventsVec);
+    static bool packSize(std::vector<string> eventsVec);
+    static bool verifyPackSize(std::vector<string> eventsVec, std::vector<std::string>::iterator &it);
     //------------------------------------------
 
 public:
