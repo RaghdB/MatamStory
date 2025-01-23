@@ -1,8 +1,8 @@
 #include "MatamStory.h"
 #include <fstream>
-
+#include <vector>
 #include "Utilities.h"
-
+#include <algorithm>
 bool MatamStory::isValidCharacter(const std::string &character)
 {
     return (character == "Responsible" || character == "RiskTaking");
