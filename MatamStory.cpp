@@ -149,40 +149,54 @@ void MatamStory::play() {
     /*========================================================================*/
 }
 
-
-Character *PlayerFactory::getCharacter(const string &character) {
-    if (character == "Responsible") {
-        return new Responsible();
-    } else if (character == "RiskTaking") {
-        return new RiskTaking();
+std::unique_ptr<Character> PlayerFactory::getCharacter(const std::string &character)
+{
+    if (character == "Responsible")
+    {
+        return std::make_unique<Responsible>(); 
     }
-    return nullptr;
+    else if (character == "RiskTaking")
+    {
+        return std::make_unique<RiskTaking>(); 
+    }
+    return nullptr; 
 }
 
-Job *PlayerFactory::getJob(const string &jobType) {
+std::unique_ptr<Job> PlayerFactory::getJob(const string &jobType) {
     if (jobType == "Warrior") {
-        return new Warrior();
+        return std::make_unique<Warrior>();
     } else if (jobType == "Archer") {
-        return new Archer();
+        return std::make_unique<Archer>();
     } else if (jobType == "Magician") {
-        return new Magician();
+        return std::make_unique<Magician>();
     }
     return nullptr;
 }
 
-Player PlayerFactory::create() {
-    Character *c1 = PlayerFactory::getCharacter(this->character);
-    Job *j1 = PlayerFactory::getJob(this->jobType);
-    return Player(this->playerName, j1, c1);
+std::shared_ptr<Player> PlayerFactory::create(){
+
+    std::unique_ptr<Character>  c1 = PlayerFactory::getCharacter(this->character);
+    std::unique_ptr<Job>  j1 = PlayerFactory::getJob(this->jobType);
+
+    if(this->jobType == "Archer"){
+
+        return std::make_shared<Player>(this->playerName, DEFAULT_HP, ARCHER_COINS, std::move(j1), std::move(c1));
+    }
+
+    if (this->jobType == "Warrior")
+    {
+
+        return std::make_shared<Player>(this->playerName, WARRIOR_HP, DEFAULT_COINS, std::move(j1), std::move(c1));
+    }
+
+    return std::make_shared<Player>(this->playerName, DEFAULT_HP, DEFAULT_COINS, std::move(j1), std::move(c1));
+    
 }
 
-// Player PlayerFactory::create(const string& playerName, const string& jobType, const string& character) {
-    // Character *c1 = PlayerFactory::getCharacter(character);
-    // Job *j1 = PlayerFactory::getJob(jobType);
-    // return Player(playerName, j1, c1);
-// }
-PlayerFactory::PlayerFactory(string name, string job, string character):  playerName(name), jobType(job), character(character) {
-    create();
+
+
+PlayerFactory::PlayerFactory(const string &name, string job, string character): 
+    playerName(name), jobType(job), character(character) {
 }
 
 std::map<int, std::shared_ptr<Player>> MatamStory::initLeaderBoard(const std::deque<std::shared_ptr<Player>> &playerDeque)

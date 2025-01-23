@@ -85,10 +85,18 @@ class PlayerFactory{
     string jobType;
     string character;
     //test commit
-    public:
-    PlayerFactory(string playerName, string jobType, string character);
+    static std::unique_ptr<Character> getCharacter(const string &character);
+    static std::unique_ptr<Job> getJob(const string &jobType);
+    static const unsigned int ARCHER_COINS = 20;
+    static const unsigned int WARRIOR_HP = 150;
+    static const unsigned int DEFAULT_COINS = 10;
+    static const unsigned int DEFAULT_HP = 100;
+
+public:
+    //const check
+    PlayerFactory(const string &playerName, string jobType, string character);
     // Player create();
-    Player create();
-    static Character* getCharacter(const string &character);
-    static Job* getJob(const string &jobType);
+    std::shared_ptr<Player> create();
+
+
 };
