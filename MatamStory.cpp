@@ -190,8 +190,9 @@ std::shared_ptr<Player> PlayerFactory::create(){
     }
 
     return std::make_shared<Player>(this->playerName, DEFAULT_HP, DEFAULT_COINS, std::move(j1), std::move(c1));
-    
 }
+
+
 
 
 
@@ -242,14 +243,11 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(const string &player
         std::string playerName, job, character;
         iss >> playerName >> job >> character;
 
-        PlayerFactory roleFactory(playerName, job, character);
-
-        // CHANGED! uncomment 
-        //resultQ.push_back(roleFactory.create());
+        PlayerFactory playerFactory(playerName, job, character);
+        std::shared_ptr<Player> p1 =  playerFactory.create();
         
+        resultQ.push_back(std::move(p1));
     }
 
     return resultQ;
-
-    return std::deque<std::shared_ptr<Player>>();
 }
