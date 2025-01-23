@@ -1,5 +1,6 @@
 #include "Player.h"
 #include "Job.h"
+#include "Character.h"
 Player::Player(string name, Job *job, Character *character)
     : name(name), level(defaultLevel), force(defaultForce), currentHP(defaultMaxHP),
       maxHP(defaultMaxHP), coins(defaultCoins), job(job),
