@@ -42,11 +42,13 @@ private:
     //----------------------------
     static bool isValidPlayersFile(const string &playersFile);
 
+    static std::map<int, std::shared_ptr<Player>> initLeaderBoard(const std::deque<std::shared_ptr<Player>> &playerQueue);
+    void updateLeaderBoard();
+
     static bool isValidCharacter(const std::string &character);
     static bool isValidJob(const std::string &job);
     static bool isValidPlayerName(const std::string &name);
     static bool EnglishCharChecker(int c);
-
 public:
     /**
      * Constructor of MatamStory class

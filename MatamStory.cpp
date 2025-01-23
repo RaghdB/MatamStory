@@ -175,3 +175,25 @@ Player PlayerFactory::create() {
 PlayerFactory::PlayerFactory(string name, string job, string character):  playerName(name), jobType(job), character(character) {
     create();
 }
+
+std::map<int, std::shared_ptr<Player>> MatamStory::initLeaderBoard(const std::deque<std::shared_ptr<Player>> &playerDeque)
+{
+    std::map<int, std::shared_ptr<Player>> leaderBoard;
+    std::vector<std::shared_ptr<Player>> tempVec(playerDeque.begin(), playerDeque.end());
+    // algorithm
+    std::sort(tempVec.begin(), tempVec.end(), [](const std::shared_ptr<Player> &p1, const std::shared_ptr<Player> &p2)
+              { return p2->getName() < p1->getName(); });
+
+    std::sort(tempVec.begin(), tempVec.end(), [](const std::shared_ptr<Player> &p1, const std::shared_ptr<Player> &p2)
+          { return p2->getCoins() < p1->getCoins(); });
+
+    int index = 1;
+
+    for (typename std::vector<std::shared_ptr<Player>>::iterator it = tempVec.begin(); it < tempVec.end(); it++)
+    {
+        leaderBoard[index++] = *it;
+    }
+    // players.erase(players.begin(), players.end());
+
+    return leaderBoard;
+}
