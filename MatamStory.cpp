@@ -1,6 +1,34 @@
 #include "MatamStory.h"
+#include <fstream>
 
 #include "Utilities.h"
+
+bool MatamStory::isValidCharacter(const std::string &character)
+{
+    return (character == "Responsible" || character == "RiskTaking");
+}
+bool MatamStory::isValidJob(const std::string &job)
+{
+    return (job == "Magician" || job == "Warrior" || job == "Archer");
+}
+bool MatamStory::isValidPlayerName(const std::string &name)
+{
+    if (name.size() < 3 || name.size() > 15)
+        return false;
+
+    for (char ch : name)
+    {
+        if (!EnglishCharChecker(ch))
+            return false;
+    }
+
+    return true;
+}
+
+bool MatamStory::EnglishCharChecker(int c)
+{
+    return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+}
 
 MatamStory::MatamStory(std::istream &eventsStream, std::istream &playersStream) {
     /*===== TODO: Open and read events file =====*/
@@ -51,6 +79,49 @@ bool MatamStory::isGameOver() const {
     return false; // Replace this line
     /*===================================================*/
 }
+
+/*bool MatamStory::isValidPlayersFile(const string &playersFile){
+
+
+    std::ifstream file(playersFile);
+    if (!file.is_open()){
+        return false;
+    }
+    std::string line;
+    while (std::getline(file, line)){
+
+        std::istringstream iss(line);
+        std::string playerName, role, behavior;
+
+        if (!(iss >> playerName >> role >> behavior)){
+
+            return false;
+        }
+        std::string testStr;
+        if (iss >> testStr){
+            return false;
+        }
+
+        if (!isValidPlayerName(playerName)){
+
+            return false;
+        }
+
+        if (!isValidJob(role))
+        {
+
+            return false;
+        }
+
+        if (!isValidCharacter(behavior))
+        {
+
+            return false;
+        }
+    }
+
+    return true;
+}*/
 
 void MatamStory::play() {
     printStartMessage();

@@ -16,14 +16,14 @@ private:
     deque<unique_ptr<Event>> events;
     map<int, shared_ptr<Player>> leaderBoard;
 
-        /**
-         * Playes a single turn for a player
-         *
-         * @param player - the player to play the turn for
-         *
-         * @return - void
-         */
-        void playTurn(Player &player);
+    /**
+     * Playes a single turn for a player
+     *
+     * @param player - the player to play the turn for
+     *
+     * @return - void
+     */
+    void playTurn(Player &player);
 
     /**
      * Plays a single round of the game
@@ -38,6 +38,14 @@ private:
      * @return - true if the game is over, false otherwise
     */
     bool isGameOver() const;
+
+    //----------------------------
+    static bool isValidPlayersFile(const string &playersFile);
+
+    static bool isValidCharacter(const std::string &character);
+    static bool isValidJob(const std::string &job);
+    static bool isValidPlayerName(const std::string &name);
+    static bool EnglishCharChecker(int c);
 
 public:
     /**
