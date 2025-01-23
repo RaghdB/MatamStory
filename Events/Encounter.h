@@ -11,11 +11,10 @@ class Encounter : public Event {
 protected:
     virtual string getDescription() const override;
     void buff(int buff);
-    // virtual void applyEvent(std::shared_ptr<Player> player) const;
+    virtual void applyEvent(std::shared_ptr<Player> player) override;
 
 public:
     Encounter(int combatPower, int loot, int damage);
-    virtual void applyEvent(std::shared_ptr<Player> player) override;
 
 };
 
