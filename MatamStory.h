@@ -38,29 +38,26 @@ private:
      * @return - true if the game is over, false otherwise
     */
     bool isGameOver() const;
+    //----------------------------
+    void updateLeaderBoard();
 
     //----------------------------
 
 
 
-    static bool isValidPlayersFile(const string &playersFile);
-
+    
     static std::map<int, std::shared_ptr<Player>> initLeaderBoard(const std::deque<std::shared_ptr<Player>> &playerQueue);
+    
 
-
-
-    void updateLeaderBoard();
-    static bool EnglishCharChecker(int c);
-
-
-
-
+    static std::deque<std::shared_ptr<Player>> initPlayers(const string &playersFile);
 
     //------------------------------------------
-    //might not make them
+    //might not make them static
+    static bool isValidPlayersFile(const string &playersFile);
     static bool isValidJob(const std::string &job);
     static bool isValidPlayerName(const std::string &name);
     static bool isValidCharacter(const std::string &character);
+    static bool EnglishCharChecker(int c);
     //------------------------------------------
 
 public:

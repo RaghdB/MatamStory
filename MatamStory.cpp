@@ -6,7 +6,8 @@
 #include "Players/Job.h"
 #include "Players/Character.h"
 #include <sstream>
-
+#include <deque>
+#include <stdexcept>
 
 
 
@@ -204,4 +205,37 @@ std::map<int, std::shared_ptr<Player>> MatamStory::initLeaderBoard(const std::de
     // players.erase(players.begin(), players.end());
 
     return leaderBoard;
+}
+
+std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(const string &playersFile)
+{
+    std::deque<std::shared_ptr<Player>> resultQ;
+    bool flag = MatamStory::isValidPlayersFile(playersFile);
+    if (flag == false)
+    {
+        throw std::runtime_error("Players file is invalid: " + playersFile);
+    }
+    std::ifstream file(playersFile);
+    if (!file.is_open())
+    {
+        throw std::runtime_error("Failed to open file: " + playersFile);
+    }
+
+    std::string line;
+    while (std::getline(file, line))
+    {
+        std::stringstream iss(line);
+        std::string playerName, job, character;
+        iss >> playerName >> job >> character;
+
+        PlayerFactory roleFactory(playerName, job, character);
+
+        // CHANGED! uncomment 
+        //resultQ.push_back(roleFactory.create());
+        
+    }
+
+    return resultQ;
+
+    return std::deque<std::shared_ptr<Player>>();
 }
