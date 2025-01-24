@@ -10,7 +10,7 @@
 #include <stdexcept>
 #include "SpecialEvent.h"
 #include "Encounter.h"
-
+#define DEAD 0
  bool MatamStory::isValidCharacter(const std::string &character)
  {
      return (character == "Responsible" || character == "RiskTaking");
@@ -511,4 +511,20 @@ void EventFactory::extractPackInformation(vector<string> &eventsVec,
         it++;
         members--;
     }
+}
+
+bool MatamStory::check_winner() const
+{
+    bool flag = false;
+
+    for (auto it = this->players.begin(); it != this->players.end(); ++it)
+    {
+        if ((*it).get()->getHealthPoints() != DEAD)
+        {
+            flag = true;
+        }
+        
+    }
+
+    return flag;
 }

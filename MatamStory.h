@@ -40,7 +40,7 @@ private:
     bool isGameOver() const;
     //----------------------------
     void updateLeaderBoard();
-
+    bool check_winner() const;
     //----------------------------
 
 
