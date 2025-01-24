@@ -3,13 +3,13 @@
 #include "Event.h"
 
 class SpecialEvent : public Event{
-    virtual void applyEvent(std::shared_ptr<Player> player) const = 0;
+    virtual void applyEvent(std::shared_ptr<Player> player) = 0;
     virtual string getDescription() const  = 0;
 };
 
 class SolarEclipse : public SpecialEvent{
 
-    virtual void applyEvent(std::shared_ptr<Player> player) const override;
+    virtual void applyEvent(std::shared_ptr<Player> player)  override;
     virtual string getDescription() const override;
 
 public:
@@ -19,7 +19,7 @@ public:
 };
 
 class PotionsMerchant : public SpecialEvent{
-    virtual void applyEvent(std::shared_ptr<Player> player) const override;
+    virtual void applyEvent(std::shared_ptr<Player> player)  override;
     virtual string getDescription() const override;
 
 public:
