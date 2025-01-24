@@ -425,8 +425,12 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(const string &player
         
         resultQ.push_back(std::move(p1));
     }
-
-    return resultQ;
+    if (resultQ.size() >= 2 && resultQ.size() <= 6){
+        return resultQ;
+    }else{
+        throw std::runtime_error("Players file is invalid: " + playersFile);
+    }
+    
 }
 
 EventFactory::EventFactory(const string &eventName, vector<string> eventsVec, std::vector<string>::iterator it) :
