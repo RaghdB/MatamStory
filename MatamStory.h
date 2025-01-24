@@ -113,14 +113,16 @@ public:
 class EventFactory{
 
 public:
-    EventFactory(const string &eventName);
+    EventFactory(const string &eventName, vector<string> eventsVec, std::vector<string>::iterator it);
     std::unique_ptr<Event> create();
 
 
 private:
 
     string eventName;
-
+    vector<string> eventsVec;
+    static void extractPackInformation(vector<string> eventsVec, std::vector<string>::iterator it, vector<int> &result);
+    std::vector<string>::iterator it;
     //unsigned ??
     //--------------------------
     static const int SNAIL_POWER = 5;

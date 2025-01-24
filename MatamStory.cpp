@@ -372,9 +372,9 @@ std::deque<std::unique_ptr<Event>> MatamStory::initEvents(const string &cardsFil
 
     std::deque<std::unique_ptr<Event>> resultDeque;
 
-    for (const string &event : eventsVec){
+    for (std::vector<string>::iterator it = eventsVec.begin(); it != eventsVec.end(); ++it){
 
-        EventFactory eventFactory(event);
+        EventFactory eventFactory(*it, eventsVec,it);
         unique_ptr<Event> ev = eventFactory.create();
         resultDeque.push_back(move(ev));
     }
@@ -412,7 +412,8 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(const string &player
     return resultQ;
 }
 
-EventFactory::EventFactory(const string &eventName) : eventName(eventName)
+EventFactory::EventFactory(const string &eventName, vector<string> eventsVec, std::vector<string>::iterator it) :
+     eventName(eventName), eventsVec(eventsVec), it(it)
 {
 }
 
@@ -438,5 +439,17 @@ std::unique_ptr<Event> EventFactory::create(){
         return make_unique<Slime>(BALROG_POWER, BALROG_LOOT, BALROG_DMG);
     }
 
+    if(this->eventName == "Pack"){
+        std::vector<int> packInformation(3);
+        extractPackInformation(this->eventsVec, this->it, packInformation);
+    }
+
     return nullptr;
+}
+
+void EventFactory::extractPackInformation(vector<string> eventsVec, 
+    std::vector<string>::iterator it, vector<int> &result){
+        
+
+
 }
