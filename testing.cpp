@@ -17,21 +17,24 @@ using std::exception;
 using std::ifstream;
 
 int main() {
+    PlayerFactory playerFactory1("Franics The Goat", "Warrior", "RiskTaking");
+    std::shared_ptr<Player> p1 =  playerFactory1.create();
+    cout << p1->getDescription() << endl;
+    p1->STATS_TEST();
 
-    Player p1("Frank",new Warrior(), new RiskTaking());
-    PlayerFactory factory("Sinatra", "Magician", "Responsible");
-    Player p2 = factory.create();
-    // Player p2 = PlayerFactory::create("Sinatra", "Magician", "Responsible");
+    PlayerFactory playerFactory2("Ostaz Sami OP", "Archer", "Responsible");
+    std::shared_ptr<Player> p2 =  playerFactory2.create();
+    cout << p2->getDescription() << endl;
+    p2->STATS_TEST();
 
-    // Player p3("Halloun  ",new Archer(), new RiskTaking());
-    // Slime raghd(100,2,6);
-    // cout << raghd.getDescription() << endl;
+    PlayerFactory playerFactory3("Harry", "Magician", "Responsible");
+    std::shared_ptr<Player> p3 =  playerFactory3.create();
+    cout << p3->getDescription() << endl;
+    p3->STATS_TEST();
 
-
-    p1.STATS_TEST();
-    p2.STATS_TEST();
-    // p3.STATS_TEST();
-    cout << "Hello World!" << endl;
-
+    PlayerFactory playerFactory4("Harry", "Magician", "Responsible");
+    std::shared_ptr<Player> p4 =  playerFactory4.create();
+    cout << p4->getDescription() << endl;
+    p4->STATS_TEST();
 }
 

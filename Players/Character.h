@@ -1,7 +1,6 @@
 #pragma once
 #include <string>
 #include "Player.h"
-
 class Character {
 public:
     virtual std::string getCharacterName() const = 0;

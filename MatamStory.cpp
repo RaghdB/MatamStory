@@ -14,26 +14,30 @@
 #define DEAD 0
 #define WIN 10
 
-// In PlayerFactory.cpp
-const unsigned int PlayerFactory::ARCHER_COINS = 20;
-const unsigned int PlayerFactory::DEFAULT_HP = 100;
-const unsigned int PlayerFactory::DEFAULT_COINS = 10;
-const unsigned int PlayerFactory::WARRIOR_HP = 150;
-
-// In EventFactory.cpp
+// <--------------- EVENT FACTORY DEFINED VALUES: --------------->
 const int EventFactory::SNAIL_POWER = 5;
 const int EventFactory::SNAIL_LOOT = 2;
 const int EventFactory::SNAIL_DMG = 10;
+
 const int EventFactory::SLIME_POWER = 12;
 const int EventFactory::SLIME_LOOT = 5;
 const int EventFactory::SLIME_DMG = 25;
+
 const int EventFactory::BALROG_POWER = 15;
 const int EventFactory::BALROG_LOOT = 100;
 const int EventFactory::BALROG_DMG = 9001;
+// <------------------------------------------------------------>
 
-bool MatamStory::isValidCharacter(const std::string &character)
-{
-    return (character == "Responsible" || character == "RiskTaking");
+// <--------------- PLAYER FACTORY DEFINED VALUES: --------------->
+const unsigned int PlayerFactory::ARCHER_COINS = 20;
+const unsigned int PlayerFactory::WARRIOR_HP = 150;
+const unsigned int PlayerFactory::DEFAULT_COINS = 10;
+const unsigned int PlayerFactory::DEFAULT_HP = 100;
+// <------------------------------------------------------------>
+
+ bool MatamStory::isValidCharacter(const std::string &character)
+ {
+     return (character == "Responsible" || character == "RiskTaking");
 }
 bool MatamStory::isValidJob(const std::string &job)
 {
@@ -212,7 +216,8 @@ MatamStory::MatamStory(std::istream &eventsStream, std::istream &playersStream) 
     this->m_turnIndex = 1;
 }
 
-void MatamStory::playTurn(shared_ptr<Player> player){
+void MatamStory::playTurn(shared_ptr<Player> player)
+{
     /**
      * Steps to implement (there may be more, depending on your design):
      * 1. Get the next event from the events list

@@ -52,7 +52,6 @@ private:
     static const int hpLossPerTurn = 10;
 };
 
-//also magician should lose 10
 class Magician : public Job {
 public:
     ~Magician() = default;
