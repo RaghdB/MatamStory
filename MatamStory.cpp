@@ -225,6 +225,23 @@ bool MatamStory::isGameOver() const {
     /*===================================================*/
 }
 
+void MatamStory::updateLeaderBoard(){
+
+    std::vector<shared_ptr<Player>> tempVec(this->players.begin(), this->players.end());
+
+    std::sort(tempVec.begin(), tempVec.end(), [](const std::shared_ptr<Player> p1, const std::shared_ptr<Player> p2)
+              { return *p1 > *p2; });
+
+
+    this->leaderBoard.clear(); 
+    int index = 1;
+    std::vector<std::shared_ptr<Player>>::iterator it;
+    for (it = tempVec.begin(); it < tempVec.end(); it++)
+    {
+        this->leaderBoard[index++] = *it;
+    }
+}
+
 bool MatamStory::isValidPlayersFile(const std::string &playersFile)
 {
     std::ifstream file(playersFile);
