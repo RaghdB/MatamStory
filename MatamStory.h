@@ -121,7 +121,7 @@ private:
 
     string eventName;
     vector<string> eventsVec;
-    static void extractPackInformation(vector<string> eventsVec, std::vector<string>::iterator it, vector<int> &result);
+    static void extractPackInformation(vector<string> &eventsVec, std::vector<string>::iterator &it, vector<int> &result);
     std::vector<string>::iterator it;
     //unsigned ??
     //--------------------------

@@ -440,16 +440,54 @@ std::unique_ptr<Event> EventFactory::create(){
     }
 
     if(this->eventName == "Pack"){
+
+        this->it++;
+        int members = std::stoi(*it);
+        this->it--;
+
         std::vector<int> packInformation(3);
-        extractPackInformation(this->eventsVec, this->it, packInformation);
+        std::vector<string>::iterator copyOfIt(this->it);
+
+        extractPackInformation(this->eventsVec, copyOfIt, packInformation);
     }
 
     return nullptr;
 }
 
-void EventFactory::extractPackInformation(vector<string> eventsVec, 
-    std::vector<string>::iterator it, vector<int> &result){
-        
+void EventFactory::extractPackInformation(vector<string> &eventsVec, 
+    std::vector<string>::iterator &it, vector<int> &result){
 
+    it++;
+    int members = std::stoi(*it);
+    it++;
+    while (members != 0)
+    {
+        if (*it == "Snail")
+        {
+            result[0] += SNAIL_POWER;
+            result[1] += SNAIL_LOOT;
+            result[2] += SNAIL_DMG;
+        }
+        if (*it == "Slime")
+        {
+            result[0] += SLIME_POWER;
+            result[1] += SLIME_LOOT;
+            result[2] += SLIME_DMG;
+        }
+        if (*it == "Balrog")
+        {
+            result[0] += BALROG_POWER;
+            result[1] += BALROG_LOOT;
+            result[2] += BALROG_DMG;
+        }
 
+        if (*it == "Pack")
+        {
+            extractPackInformation(eventsVec, it, result);
+            members--;
+            continue;
+        }
+        it++;
+        members--;
+    }
 }
