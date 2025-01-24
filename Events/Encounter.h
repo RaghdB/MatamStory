@@ -4,7 +4,7 @@
 
 class Encounter : public Event {
     //maybe no need for unsigned int check pdf
-    unsigned int combatPower;
+    int combatPower;
     unsigned int loot;
     unsigned int damage;
 

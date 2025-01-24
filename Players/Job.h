@@ -5,7 +5,7 @@
 #include <string>
 class Job {
 public:
-    virtual ~Job() = default;
+    virtual ~Job(){};
 
 
     //maybe should get player object and use the getters
@@ -13,7 +13,7 @@ public:
 
     virtual void solarEclipse(Player* player) const = 0;
 
-    virtual std::string getJobName() const;
+    virtual std::string getJobName() const = 0;
     virtual void winTurn(Player *player, int loot);
 
 
@@ -27,10 +27,10 @@ private:
 
 class Archer : public Job {
 public:
- 
+    ~Archer() = default;
 
     std::string getJobName() const override;
-    void solarEclipse(Player *player) const;
+    void solarEclipse(Player *player) const override;
 
 
 
@@ -38,7 +38,7 @@ public:
 
 class Warrior : public Job {
 public:
-    const int hpLossPerTurn = 10;
+    ~Warrior() = default;
     int getCombatPower(int force, int level) const override;
 
    
@@ -46,11 +46,16 @@ public:
     std::string getJobName() const override;
     virtual void winTurn(Player* player, int loot) override;
 
-    void solarEclipse(Player *player) const;
+    void solarEclipse(Player *player) const override;
+
+private:
+    static const int hpLossPerTurn = 10;
 };
 
+//also magician should lose 10
 class Magician : public Job {
 public:
+    ~Magician() = default;
     std::string getJobName() const override;
-    void solarEclipse(Player *player) const;
+    void solarEclipse(Player *player) const override;
 };

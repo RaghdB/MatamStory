@@ -35,9 +35,6 @@ void Magician::solarEclipse(Player *player) const{
     player->setForce(player->getForce() + Job::SOLAR_FORCE_AMOUNT);
 }
 
-std::string Job::getJobName() const {
-    return "No Job Set";
-}
 
 void Job::winTurn(Player* player, int loot) {
     player->levelUp();

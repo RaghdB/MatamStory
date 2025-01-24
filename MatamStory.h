@@ -99,10 +99,10 @@ class PlayerFactory{
     //test commit
     static std::unique_ptr<Character> getCharacter(const string &character);
     static std::unique_ptr<Job> getJob(const string &jobType);
-    static const unsigned int ARCHER_COINS = 20;
-    static const unsigned int WARRIOR_HP = 150;
-    static const unsigned int DEFAULT_COINS = 10;
-    static const unsigned int DEFAULT_HP = 100;
+    static const unsigned int ARCHER_COINS;
+    static const unsigned int WARRIOR_HP;
+    static const unsigned int DEFAULT_COINS;
+    static const unsigned int DEFAULT_HP;
 
 public:
     //const check
@@ -129,15 +129,15 @@ private:
     std::vector<string>::iterator it;
     //unsigned ??
     //--------------------------
-    static const int SNAIL_POWER = 5;
-    static const int SNAIL_LOOT = 2;
-    static const int SNAIL_DMG = 10;
+    static const int SNAIL_POWER;
+    static const int SNAIL_LOOT;
+    static const int SNAIL_DMG;
     //--------------------------
-    static const int SLIME_POWER = 12;
-    static const int SLIME_LOOT = 5;
-    static const int SLIME_DMG = 25;
+    static const int SLIME_POWER;
+    static const int SLIME_LOOT;
+    static const int SLIME_DMG;
     //-----------------------------
-    static const int BALROG_POWER = 15;
-    static const int BALROG_LOOT = 100;
-    static const int BALROG_DMG = 9001;
+    static const int BALROG_POWER;
+    static const int BALROG_LOOT;
+    static const int BALROG_DMG;
 };

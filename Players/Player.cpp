@@ -80,10 +80,13 @@ int Player::getCombatPower() const {
     return this->job->getCombatPower(this->getForce(), this->getLevel());
 }
 
-void Player::winTurn(unsigned int loot) {
+void Player::winTurn(unsigned loot)
+{
     this->job->winTurn(this, loot);
     // print function here maybe?
 }
+
+
 
 void Player::levelUp() {
     this->level++;

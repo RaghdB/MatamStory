@@ -1,11 +1,12 @@
 #pragma once
 #include <string>
 #include "Player.h"
+
 class Character {
 public:
-    virtual std::string getCharacterName() const;
+    virtual std::string getCharacterName() const = 0;
     virtual void buyPotions(Player *player) const = 0;
-    virtual ~Character() = default;
+    virtual ~Character(){};
 
 
 protected:
@@ -16,12 +17,13 @@ protected:
 class Responsible : public Character {
 public:
     std::string getCharacterName() const override;
-    void buyPotions(Player *player) const;
+    void buyPotions(Player *player) const override;
+    Responsible() = default;
 };
 
 class RiskTaking : public Character {
 public:
     std::string getCharacterName() const override;
-
-    void buyPotions(Player *player) const;
+    RiskTaking() = default;
+    void buyPotions(Player *player) const override;
 };

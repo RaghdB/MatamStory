@@ -39,7 +39,3 @@ void RiskTaking::buyPotions(Player *player) const{
     }
     return;
 }
-std::string Character::getCharacterName() const
-{
-    return "No Character Set";
-}
