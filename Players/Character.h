@@ -16,12 +16,12 @@ protected:
 class Responsible : public Character {
 public:
     std::string getCharacterName() const override;
-    void buyPotions(Player *player) const;
+    void buyPotions(Player *player) const override;
 };
 
 class RiskTaking : public Character {
 public:
     std::string getCharacterName() const override;
 
-    void buyPotions(Player *player) const;
+    void buyPotions(Player *player) const override;
 };

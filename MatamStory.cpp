@@ -12,6 +12,28 @@
 #include "Events/Encounter.h"
 #define DEAD 0
 #define WIN 10
+
+// <--------------- EVENT FACTORY DEFINED VALUES: --------------->
+const int EventFactory::SNAIL_POWER = 5;
+const int EventFactory::SNAIL_LOOT = 2;
+const int EventFactory::SNAIL_DMG = 10;
+
+const int EventFactory::SLIME_POWER = 12;
+const int EventFactory::SLIME_LOOT = 5;
+const int EventFactory::SLIME_DMG = 25;
+
+const int EventFactory::BALROG_POWER = 15;
+const int EventFactory::BALROG_LOOT = 100;
+const int EventFactory::BALROG_DMG = 9001;
+// <------------------------------------------------------------>
+
+// <--------------- PLAYER FACTORY DEFINED VALUES: --------------->
+const unsigned int PlayerFactory::ARCHER_COINS = 20;
+const unsigned int PlayerFactory::WARRIOR_HP = 150;
+const unsigned int PlayerFactory::DEFAULT_COINS = 10;
+const unsigned int PlayerFactory::DEFAULT_HP = 100;
+// <------------------------------------------------------------>
+
  bool MatamStory::isValidCharacter(const std::string &character)
  {
      return (character == "Responsible" || character == "RiskTaking");
@@ -439,7 +461,7 @@ std::deque<std::unique_ptr<Event>> MatamStory::initEvents(std::istream &eventsSt
 
         EventFactory eventFactory(*it, eventsVec,it);
         unique_ptr<Event> ev = eventFactory.create();
-        resultDeque.push_back(move(ev));
+        resultDeque.push_back(std::move(ev));
     }
     if(resultDeque.size() < 2){
         throw std::runtime_error("Event input file is invalid");

@@ -30,7 +30,7 @@ public:
  
 
     std::string getJobName() const override;
-    void solarEclipse(Player *player) const;
+    void solarEclipse(Player *player) const override;
 
 
 
@@ -46,11 +46,11 @@ public:
     std::string getJobName() const override;
     virtual void winTurn(Player* player, int loot) override;
 
-    void solarEclipse(Player *player) const;
+    void solarEclipse(Player *player) const override;
 };
 
 class Magician : public Job {
 public:
     std::string getJobName() const override;
-    void solarEclipse(Player *player) const;
+    void solarEclipse(Player *player) const override;
 };
