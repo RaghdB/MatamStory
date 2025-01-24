@@ -53,7 +53,7 @@ private:
     static std::deque<std::shared_ptr<Player>> initPlayers(const string &playersFile);
 
     //------------------------------------------
-    //might not make them static
+    //might not make them not static
     static bool isValidPlayersFile(const string &playersFile);
     static bool isValidJob(const std::string &job);
     static bool isValidPlayerName(const std::string &name);
