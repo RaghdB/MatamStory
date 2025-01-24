@@ -50,19 +50,20 @@ private:
     
     static std::map<int, std::shared_ptr<Player>> initLeaderBoard(const std::deque<std::shared_ptr<Player>> &playerQueue);
 
-    static std::deque<std::unique_ptr<Event>> initEvents(const string &cardsFile);
+    static std::deque<std::unique_ptr<Event>> initEvents(std::istream &eventsStream);
 
-    static std::deque<std::shared_ptr<Player>> initPlayers(const string &playersFile);
+    static std::deque<std::shared_ptr<Player>> initPlayers(std::istream &playersStream);
 
     //------------------------------------------
     //might not make them not static
-    static bool isValidPlayersFile(const string &playersFile);
+    
+    static bool isValidPlayersFile(std::istream &playersStream);
     static bool isValidJob(const std::string &job);
     static bool isValidPlayerName(const std::string &name);
     static bool isValidCharacter(const std::string &character);
     static bool EnglishCharChecker(int c);
 
-    static std::vector<std::string> extractToVector(std::ifstream& file);
+    static std::vector<std::string> extractToVector(std::istream &eventsStream);
 
     static bool isEventsVecValid(std::vector<string> eventsVec);
     static bool isNumberAfterPack(std::vector<string> eventsVec);

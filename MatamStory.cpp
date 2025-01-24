@@ -39,15 +39,16 @@ bool MatamStory::EnglishCharChecker(int c)
     return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
 }
 
-std::vector<std::string> MatamStory::extractToVector(std::ifstream &file){
-    
+std::vector<std::string> MatamStory::extractToVector(std::istream &eventsStream)
+{
+
     std::vector<std::string> result; 
     std::string str;
 
-    while (file >> str){ 
+    while (eventsStream >> str)
+    {
 
         result.push_back(str);
-
     }
 
     return result;
@@ -180,12 +181,14 @@ MatamStory::MatamStory(std::istream &eventsStream, std::istream &playersStream) 
     /*===== TODO: Open and read events file =====*/
 
     /*==========================================*/
-
+    this->events = initEvents(eventsStream);
 
     /*===== TODO: Open and Read players file =====*/
 
+    this->players = initPlayers(playersStream);
+    
     /*============================================*/
-
+    this->leaderBoard = initLeaderBoard(this->players);
 
     this->m_turnIndex = 1;
 }
@@ -282,16 +285,12 @@ void MatamStory::updateLeaderBoard(){
     }
 }
 
-bool MatamStory::isValidPlayersFile(const std::string &playersFile)
+bool MatamStory::isValidPlayersFile(std::istream &playersStream)
 {
-    std::ifstream file(playersFile);
-    if (!file.is_open())
-    {
-        return false;
-    }
+    
 
     std::string line;
-    while (std::getline(file, line))
+    while (std::getline(playersStream, line))
     {
         std::istringstream ss(line);
         std::string playerName, role, behavior;
@@ -426,13 +425,10 @@ std::map<int, std::shared_ptr<Player>> MatamStory::initLeaderBoard(const std::de
     return leaderBoard;
 }
 
-std::deque<std::unique_ptr<Event>> MatamStory::initEvents(const string &cardsFile){
+std::deque<std::unique_ptr<Event>> MatamStory::initEvents(std::istream &eventsStream)
+{
 
-    std::ifstream file(cardsFile);
-    if (!file.is_open()){
-        throw std::runtime_error("file didnt open" + cardsFile);
-    }
-    std::vector<std::string> eventsVec = extractToVector(file);
+    std::vector<std::string> eventsVec = extractToVector(eventsStream);
     if (!isEventsVecValid(eventsVec)){
         throw std::runtime_error("Event input file is invalid");
     }
@@ -445,27 +441,25 @@ std::deque<std::unique_ptr<Event>> MatamStory::initEvents(const string &cardsFil
         unique_ptr<Event> ev = eventFactory.create();
         resultDeque.push_back(move(ev));
     }
+    if(resultDeque.size() < 2){
+        throw std::runtime_error("Event input file is invalid");
+    }
 
     return resultDeque;
 }
 
-std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(const string &playersFile)
+std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(std::istream &playersStream)
 {
     std::deque<std::shared_ptr<Player>> resultQ;
-    bool flag = MatamStory::isValidPlayersFile(playersFile);
+    bool flag = MatamStory::isValidPlayersFile(playersStream);
     if (flag == false)
     {
-        throw std::runtime_error("Players file is invalid: " + playersFile);
+        throw std::runtime_error("Players file is invalid");
     }
-    std::ifstream file(playersFile);
-    if (!file.is_open())
-    {
-        throw std::runtime_error("Failed to open file: " + playersFile);
-    }
+    
 
     std::string line;
-    while (std::getline(file, line))
-    {
+    while (std::getline(playersStream, line)){
         std::istringstream iss(line);
         std::string playerName, job, character;
         iss >> playerName >> job >> character;
@@ -478,7 +472,7 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(const string &player
     if (resultQ.size() >= 2 && resultQ.size() <= 6){
         return resultQ;
     }else{
-        throw std::runtime_error("Players file is invalid: " + playersFile);
+        throw std::runtime_error("Players file is invalid");
     }
     
 }
