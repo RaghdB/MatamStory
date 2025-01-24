@@ -41,6 +41,7 @@ private:
     //----------------------------
     void updateLeaderBoard();
     bool check_winner() const;
+    
     //----------------------------
 
 
@@ -66,6 +67,7 @@ private:
     static bool isNumberAfterPack(std::vector<string> eventsVec);
     static bool packSize(std::vector<string> eventsVec);
     static bool verifyPackSize(std::vector<string> eventsVec, std::vector<std::string>::iterator &it);
+
     //------------------------------------------
 
 public:

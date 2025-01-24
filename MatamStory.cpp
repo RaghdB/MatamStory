@@ -206,15 +206,24 @@ void MatamStory::playRound() {
     printRoundStart();
 
     /*===== TODO: Play a turn for each player =====*/
-
+    for (auto it = this->players.begin(); it != this->players.end(); ++it){
+        if(! (*((*it).get())).isKnocked()){
+            playTurn(*((*it).get()));
+        }
+    }
     /*=============================================*/
 
     printRoundEnd();
 
     printLeaderBoardMessage();
-
+    this->updateLeaderBoard();
     /*===== TODO: Print leaderboard entry for each player using "printLeaderBoardEntry" =====*/
 
+    //might change later
+    for (const auto &[rank, player] : this->leaderBoard){
+        printLeaderBoardEntry(rank, *player);
+    }
+    
     /*=======================================================================================*/
 
     printBarrier();
