@@ -3,9 +3,10 @@
 #include <iostream>
 #include <fstream>
 
-#include "Encounter.h"
-#include "Job.h"
-#include "Player.h"
+#include "Events/Encounter.h"
+#include "Players/Job.h"
+#include "Players/Player.h"
+#include "Players/Character.h"
 #include "MatamStory.h"
 
 
@@ -25,7 +26,7 @@ int main() {
     // Player p3("Halloun  ",new Archer(), new RiskTaking());
     // Slime raghd(100,2,6);
     // cout << raghd.getDescription() << endl;
-    Event
+
 
     p1.STATS_TEST();
     p2.STATS_TEST();
