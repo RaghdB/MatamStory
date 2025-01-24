@@ -310,6 +310,11 @@ bool MatamStory::isValidPlayersFile(const std::string &playersFile)
 void MatamStory::play() {
     printStartMessage();
     /*===== TODO: Print start message entry for each player using "printStartPlayerEntry" =====*/
+    int index = 1;
+    for (auto it = this->players.begin(); it != this->players.end(); ++it){
+        printStartPlayerEntry(index, *((*it).get()));
+        index++;
+    }
 
     /*=========================================================================================*/
     printBarrier();
@@ -320,7 +325,12 @@ void MatamStory::play() {
 
     printGameOver();
     /*===== TODO: Print either a "winner" message or "no winner" message =====*/
-
+    if (check_winner()){
+        printWinner(*this->leaderBoard[1]);
+    }
+    else{
+        printNoWinners();
+    }
     /*========================================================================*/
 }
 
