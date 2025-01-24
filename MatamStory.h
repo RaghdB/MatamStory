@@ -23,7 +23,7 @@ private:
      *
      * @return - void
      */
-    void playTurn(Player &player);
+    void playTurn(shared_ptr<Player> player);
 
     /**
      * Plays a single round of the game

@@ -190,7 +190,8 @@ MatamStory::MatamStory(std::istream &eventsStream, std::istream &playersStream) 
     this->m_turnIndex = 1;
 }
 
-void MatamStory::playTurn(Player &player) {
+void MatamStory::playTurn(shared_ptr<Player> player)
+{
     /**
      * Steps to implement (there may be more, depending on your design):
      * 1. Get the next event from the events list
@@ -198,8 +199,17 @@ void MatamStory::playTurn(Player &player) {
      * 3. Play the event
      * 4. Print the turn outcome with "printTurnOutcome"
     */
+   //get raw ptr of the unique ptr
+   //might need to make modifications here
+   Event *currEvent = (this->events[0].get());
+   printTurnDetails(this->m_turnIndex, *player, *currEvent);
+   currEvent->applyEvent(player);
 
-    m_turnIndex++;
+   //might need to change this
+   events.push_back(std::move(events.front()));
+   events.pop_front();
+
+   m_turnIndex++;
 }
 
 void MatamStory::playRound() {
@@ -208,7 +218,7 @@ void MatamStory::playRound() {
     /*===== TODO: Play a turn for each player =====*/
     for (auto it = this->players.begin(); it != this->players.end(); ++it){
         if(! (*((*it).get())).isKnocked()){
-            playTurn(*((*it).get()));
+            playTurn(*it);
         }
     }
     /*=============================================*/
@@ -223,7 +233,7 @@ void MatamStory::playRound() {
     for (const auto &[rank, player] : this->leaderBoard){
         printLeaderBoardEntry(rank, *player);
     }
-    
+
     /*=======================================================================================*/
 
     printBarrier();
