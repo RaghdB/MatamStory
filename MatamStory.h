@@ -8,6 +8,7 @@
 #include <memory>
 #include <deque>
 #include <map>
+#include <vector>
 using namespace std;
 class MatamStory{
 private:

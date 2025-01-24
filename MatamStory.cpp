@@ -8,8 +8,8 @@
 #include <sstream>
 #include <deque>
 #include <stdexcept>
-#include "SpecialEvent.h"
-#include "Encounter.h"
+#include "Events/SpecialEvent.h"
+#include "Events/Encounter.h"
 #define DEAD 0
 #define WIN 10
  bool MatamStory::isValidCharacter(const std::string &character)
@@ -201,11 +201,11 @@ void MatamStory::playTurn(shared_ptr<Player> player)
     */
    //get raw ptr of the unique ptr
    //might need to make modifications here
-   Event *currEvent = (this->events[0].get());
-   printTurnDetails(this->m_turnIndex, *player, *currEvent);
-   currEvent->applyEvent(player);
+   //Event *currEvent = (this->events[0].get());
+   printTurnDetails(this->m_turnIndex, *player, *this->events[0]);
+   this->events[0]->applyEvent(player);
 
-   //might need to change this
+   //might need to change this, look at mtm you
    events.push_back(std::move(events.front()));
    events.pop_front();
 
