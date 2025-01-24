@@ -293,7 +293,7 @@ bool MatamStory::isValidPlayersFile(const std::string &playersFile)
     std::string line;
     while (std::getline(file, line))
     {
-        std::stringstream ss(line);
+        std::istringstream ss(line);
         std::string playerName, role, behavior;
 
         if (!(ss >> playerName >> role >> behavior))
@@ -466,7 +466,7 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(const string &player
     std::string line;
     while (std::getline(file, line))
     {
-        std::stringstream iss(line);
+        std::istringstream iss(line);
         std::string playerName, job, character;
         iss >> playerName >> job >> character;
 
