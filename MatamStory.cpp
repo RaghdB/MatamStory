@@ -520,6 +520,8 @@ std::unique_ptr<Event> EventFactory::create(){
         std::vector<string>::iterator copyOfIt(this->it);
 
         extractPackInformation(this->eventsVec, copyOfIt, packInformation);
+
+        return make_unique<Pack>(packInformation[0], packInformation[1], packInformation[2],members);
     }
 
     return nullptr;
