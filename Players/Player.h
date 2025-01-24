@@ -73,6 +73,7 @@ public:
     void setCoins(int coins);
     void solarEclipse();
     void buyPotions();
+    bool isKnocked() const;
     //---------------------------
     friend bool operator<(const Player &p1, const Player &p2);
     friend bool operator>(const Player &p1, const Player &p2);

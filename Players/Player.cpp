@@ -66,6 +66,10 @@ void Player::buyPotions(){
     this->character->buyPotions(this);
 
 }
+bool Player::isKnocked() const
+{
+    return this->getHealthPoints() == 0;
+}
 string Player::getDescription() const
 {
     return name + ", " + this->job->getJobName() + " with " + this->character->getCharacterName() +
