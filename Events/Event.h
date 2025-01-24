@@ -12,7 +12,7 @@ public:
     virtual ~Event(){};
     //--------------------------------
     Event(const Event &other) = default;
-    Event &operator=(const Event &) = default;
-
+    Event &operator=(const Event &ev) = default;
+    
     
 };

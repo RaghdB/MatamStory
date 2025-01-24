@@ -8,14 +8,16 @@ class Encounter : public Event {
     unsigned int loot;
     unsigned int damage;
 
+
 protected:
     virtual string getDescription() const override;
-    void buff(int buff);
-    virtual void applyEvent(std::shared_ptr<Player> player) override;
+    virtual void buff(int buff);
 
 public:
+    
     Encounter(int combatPower, int loot, int damage);
-
+    virtual void applyEvent(std::shared_ptr<Player> player) override;
+    virtual ~Encounter(){};
 };
 
 
@@ -23,9 +25,11 @@ class Pack : public Encounter {
 
 public:
     Pack(int combatPower, int loot, int damage, int members);
+    virtual string getDescription() const override;
+    ~Pack() = default;
 private:    
     int members;
-    virtual string getDescription() const override;
+    
 
 
 };
@@ -35,12 +39,13 @@ class Snail : public Encounter {
 public:
     Snail(int combatPower, int loot, int damage);
     virtual string getDescription() const override;
+    ~Snail() = default;
 };
 
 class Slime : public Encounter {
 public:
     virtual string getDescription() const override;
-
+    ~Slime() = default;
     Slime(int combatPower, int loot, int damage);
 };
 
@@ -49,6 +54,7 @@ public:
     Balrog(int combatPower, int loot, int damage);
     virtual string getDescription() const override;
     virtual void applyEvent(std::shared_ptr<Player> player) override;
+    ~Balrog() = default;
 
 private:
     static const int BALROG_BUFF = 2;

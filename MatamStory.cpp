@@ -193,8 +193,7 @@ MatamStory::MatamStory(std::istream &eventsStream, std::istream &playersStream) 
     this->m_turnIndex = 1;
 }
 
-void MatamStory::playTurn(shared_ptr<Player> player)
-{
+void MatamStory::playTurn(shared_ptr<Player> player){
     /**
      * Steps to implement (there may be more, depending on your design):
      * 1. Get the next event from the events list
