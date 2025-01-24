@@ -11,6 +11,7 @@
 #include "SpecialEvent.h"
 #include "Encounter.h"
 #define DEAD 0
+#define WIN 10
  bool MatamStory::isValidCharacter(const std::string &character)
  {
      return (character == "Responsible" || character == "RiskTaking");
@@ -221,7 +222,27 @@ void MatamStory::playRound() {
 
 bool MatamStory::isGameOver() const {
     /*===== TODO: Implement the game over condition =====*/
-    return false; // Replace this line
+    bool flag = true;
+
+    for (auto it = this->players.begin(); it != this->players.end(); ++it)
+    {
+        if((*it).get()->getHealthPoints() != DEAD){
+            flag = false;
+        }
+    }
+    if(flag){
+        return flag;
+    }
+    
+    for (auto it = this->players.begin(); it != this->players.end(); ++it)
+    {
+        if ((*it).get()->getLevel() == WIN)
+        {
+            flag = true;
+        }
+    }
+
+    return flag;
     /*===================================================*/
 }
 
