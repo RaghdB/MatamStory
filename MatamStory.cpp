@@ -233,7 +233,7 @@ bool MatamStory::isGameOver() const {
     if(flag){
         return flag;
     }
-    
+
     for (auto it = this->players.begin(); it != this->players.end(); ++it)
     {
         if ((*it).get()->getLevel() == WIN)
@@ -502,29 +502,24 @@ void EventFactory::extractPackInformation(vector<string> &eventsVec,
     it++;
     int members = std::stoi(*it);
     it++;
-    while (members != 0)
-    {
-        if (*it == "Snail")
-        {
+    while (members != 0){
+        if (*it == "Snail"){
             result[0] += SNAIL_POWER;
             result[1] += SNAIL_LOOT;
             result[2] += SNAIL_DMG;
         }
-        if (*it == "Slime")
-        {
+        if (*it == "Slime"){
             result[0] += SLIME_POWER;
             result[1] += SLIME_LOOT;
             result[2] += SLIME_DMG;
         }
-        if (*it == "Balrog")
-        {
+        if (*it == "Balrog"){
             result[0] += BALROG_POWER;
             result[1] += BALROG_LOOT;
             result[2] += BALROG_DMG;
         }
 
-        if (*it == "Pack")
-        {
+        if (*it == "Pack"){
             extractPackInformation(eventsVec, it, result);
             members--;
             continue;
@@ -534,8 +529,7 @@ void EventFactory::extractPackInformation(vector<string> &eventsVec,
     }
 }
 
-bool MatamStory::check_winner() const
-{
+bool MatamStory::check_winner() const{
     bool flag = false;
 
     for (auto it = this->players.begin(); it != this->players.end(); ++it)
