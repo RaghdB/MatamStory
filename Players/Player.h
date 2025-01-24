@@ -73,6 +73,10 @@ public:
     void setCoins(int coins);
     void solarEclipse();
     void buyPotions();
+    //---------------------------
+    friend bool operator<(const Player &p1, const Player &p2);
+    friend bool operator>(const Player &p1, const Player &p2);
+    //--------------------------
 
     //ctor.
     Player(const std::string &name,

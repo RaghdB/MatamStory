@@ -107,3 +107,21 @@ void Player::STATS_TEST() const {
             getMaxHP() << ", Coins: " << this->getCoins() << ", job: " << this->job->getJobName() <<
             ", Character: " << this->character->getCharacterName() << std::endl;;
 }
+
+bool operator<(const Player &p1, const Player &p2)
+{
+    if (p1.getLevel() != p2.getLevel())
+        return p1.getLevel() < p2.getLevel();
+    if (p1.getCoins() != p2.getCoins())
+        return p1.getCoins() < p2.getCoins();
+    return p1.getName() > p2.getName();
+}
+
+bool operator>(const Player &p1, const Player &p2)
+{
+    if (p1.getLevel() != p2.getLevel())
+        return p1.getLevel() > p2.getLevel();
+    if (p1.getCoins() != p2.getCoins())
+        return p1.getCoins() > p2.getCoins();
+    return p1.getName() < p2.getName();
+}
