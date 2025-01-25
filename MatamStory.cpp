@@ -481,7 +481,7 @@ std::deque<std::unique_ptr<Event>> MatamStory::initEvents(std::istream &eventsSt
 
     std::vector<std::string> eventsVec = extractToVector(eventsStream);
     if (!isEventsVecValid(eventsVec)){
-        throw std::runtime_error("Event input file is invalid");
+        throw std::runtime_error("Invalid Events File");
     }
 
     std::deque<std::unique_ptr<Event>> resultDeque;
@@ -493,7 +493,7 @@ std::deque<std::unique_ptr<Event>> MatamStory::initEvents(std::istream &eventsSt
         resultDeque.push_back(std::move(ev));
     }
     if(resultDeque.size() < 2){
-        throw std::runtime_error("Event input file is invalid");
+        throw std::runtime_error("Invalid Events File");
     }
 
     return resultDeque;
@@ -506,7 +506,7 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(std::istream &player
     if (flag == false)
     {
         
-        throw std::runtime_error("Players file is invalid");
+        throw std::runtime_error("Invalid Players File");
     }
 
     
@@ -528,7 +528,7 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(std::istream &player
         return resultQ;
     }else{
         
-        throw std::runtime_error("Players file is invalid (wrong size)");
+        throw std::runtime_error("Invalid Players File (wrong size)");
     }
     
 }*/
@@ -542,14 +542,14 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(std::istream &player
         std::istringstream iss(line);
         std::string playerName, job, character;
         if (!(iss >> playerName >> job >> character)){
-            throw std::runtime_error("Players file is invalid");
+            throw std::runtime_error("Invalid Players File");
         }
         std::string test;
         if (iss >> test){
-            throw std::runtime_error("Players file is invalid");
+            throw std::runtime_error("Invalid Players File");
         }
         if (!isValidPlayerName(playerName) || !isValidJob(job) || !isValidCharacter(character)){
-            throw std::runtime_error("Players file is invalid");
+            throw std::runtime_error("Invalid Players File");
         }
 
 
@@ -560,7 +560,7 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(std::istream &player
 
     }
     if (resultQ.size() < 2 || resultQ.size() > 6){
-        throw std::runtime_error("Players file is invalid (wrong size)");
+        throw std::runtime_error("Invalid Players File (wrong size)");
     }
 
     return resultQ;
