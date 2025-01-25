@@ -8,7 +8,7 @@ std::string Responsible::getCharacterName() const {
 int Responsible::buyPotions(Player *player) const{
     int potions = 0;
     if(player->getHealthPoints() == player->getMaxHP()){
-        return;
+        return potions;
     }
 
     while(player->getCoins() >= Character::POTION_PRICE){
