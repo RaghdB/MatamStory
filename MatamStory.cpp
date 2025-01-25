@@ -679,7 +679,7 @@ bool MatamStory::check_winner() const{
 
     for (auto it = this->players.begin(); it != this->players.end(); ++it)
     {
-        if ((*it).get()->getHealthPoints() != DEAD){
+        if ((*it).get()->getLevel() == WIN){
             flag = true;
         }
         
