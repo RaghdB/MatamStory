@@ -51,9 +51,9 @@ void Player::setCoins(int coins){
     this->coins = coins;
 }
 
-void Player::solarEclipse()
+int Player::solarEclipse()
 {
-    this->job->solarEclipse(this);
+    return this->job->solarEclipse(this);
 }
 
 /**
@@ -61,9 +61,9 @@ void Player::solarEclipse()
  *
  * @return - description of the player
  */
-void Player::buyPotions(){
+int Player::buyPotions(){
 
-    this->character->buyPotions(this);
+    return this->character->buyPotions(this);
 
 }
 bool Player::isKnocked() const

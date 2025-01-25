@@ -71,8 +71,8 @@ public:
     void setForce(int force);
     void setHP(int hp);
     void setCoins(int coins);
-    void solarEclipse();
-    void buyPotions();
+    int solarEclipse();
+    int buyPotions();
     bool isKnocked() const;
     //---------------------------
     friend bool operator<(const Player &p1, const Player &p2);

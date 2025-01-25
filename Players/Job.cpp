@@ -15,24 +15,30 @@ std::string Warrior::getJobName() const {
     return "Warrior";
 }
 
-void Warrior::solarEclipse(Player *player) const{
-    player->setForce(player->getForce() - Job::SOLAR_FORCE_AMOUNT);
-}
-
-std::string Archer::getJobName() const {
+std::string Archer::getJobName() const
+{
     return "Archer";
 }
-
-void Archer::solarEclipse(Player *player) const{
-    player->setForce(player->getForce() - Job::SOLAR_FORCE_AMOUNT);
-}
-
-std::string Magician::getJobName() const {
+std::string Magician::getJobName() const
+{
     return "Magician";
 }
 
-void Magician::solarEclipse(Player *player) const{
+int Warrior::solarEclipse(Player *player) const{
+    player->setForce(player->getForce() - Job::SOLAR_FORCE_AMOUNT);
+    return -1 * Job::SOLAR_FORCE_AMOUNT;
+}
+
+
+int Archer::solarEclipse(Player *player) const{
+    player->setForce(player->getForce() - Job::SOLAR_FORCE_AMOUNT);
+    return -1 * Job::SOLAR_FORCE_AMOUNT;
+}
+
+
+int Magician::solarEclipse(Player *player) const{
     player->setForce(player->getForce() + Job::SOLAR_FORCE_AMOUNT);
+    return Job::SOLAR_FORCE_AMOUNT;
 }
 
 

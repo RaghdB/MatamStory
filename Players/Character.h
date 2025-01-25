@@ -4,7 +4,7 @@
 class Character {
 public:
     virtual std::string getCharacterName() const = 0;
-    virtual void buyPotions(Player *player) const = 0;
+    virtual int buyPotions(Player *player) const = 0;
     virtual ~Character(){};
 
 
@@ -16,7 +16,7 @@ protected:
 class Responsible : public Character {
 public:
     std::string getCharacterName() const override;
-    void buyPotions(Player *player) const override;
+    int buyPotions(Player *player) const override;
     Responsible() = default;
 };
 
@@ -24,5 +24,5 @@ class RiskTaking : public Character {
 public:
     std::string getCharacterName() const override;
     RiskTaking() = default;
-    void buyPotions(Player *player) const override;
+    int buyPotions(Player *player) const override;
 };
