@@ -5,17 +5,20 @@
 #include <memory>
 class Encounter : public Event {
     //maybe no need for unsigned int check pdf
-    int combatPower;
-    unsigned int loot;
-    unsigned int damage;
+    static const int NO_BUFF = 0;
+    
 
 
 protected:
+    int combatPower;
+    unsigned int loot;
+    unsigned int damage;
     virtual string getDescription() const override;
-    virtual void buff(int buff);
+    
 
 public:
-    
+    //should this be public?
+    virtual void buff();
     Encounter(int combatPower, int loot, int damage);
     virtual void applyEvent(std::shared_ptr<Player> player) override;
     virtual ~Encounter(){};
@@ -59,6 +62,8 @@ public:
     virtual string getDescription() const override;
     virtual void applyEvent(std::shared_ptr<Player> player) override;
     ~Balrog() = default;
+    //SHOULD THIS BE PUBLIC?
+    virtual void buff() override;
 
 private:
     static const int BALROG_BUFF = 2;

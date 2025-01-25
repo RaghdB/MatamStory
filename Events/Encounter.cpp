@@ -20,8 +20,17 @@ void Pack::addToPack(std::unique_ptr<Encounter> item){
 }
 
 void Pack::applyEvent(std::shared_ptr<Player> player){
-    for (std::vector<unique_ptr<Encounter>>::iterator it = this->pack.begin(); it != this->pack.end(); ++it){
-        (*it)->applyEvent(player);
+
+    if(player->getCombatPower() >  this->combatPower){
+        player->winTurn(this->loot);
+        std::cout << getEncounterWonMessage(*player, this->loot);
+    }else{
+        player->loseTurn(this->damage); // PRINT IN LOSE TURN!!!!!
+        std::cout << getEncounterLostMessage(*player, this->damage);
+    }
+    for(auto it = this->pack.begin(); it != this->pack.end(); ++it){
+        //change this
+        (*it)->buff();
     }
 }
 
@@ -68,9 +77,13 @@ Slime::Slime(int combatPower, int loot, int damage) : Encounter(combatPower, loo
 
 void Balrog::applyEvent(std::shared_ptr<Player> player){
     Encounter::applyEvent(player);
-    this->buff(BALROG_BUFF);
+    this->buff();
 }
 
-void Encounter::buff(int buff) {
-    this->combatPower += buff;
+void Balrog::buff(){
+    this->combatPower += BALROG_BUFF;
+}
+
+void Encounter::buff() {
+    this->combatPower += NO_BUFF;
 }
