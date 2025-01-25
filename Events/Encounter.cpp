@@ -1,6 +1,7 @@
 #include "Encounter.h"
 #include <string> // Include this to use std::to_string
-
+#include <Utilities.h>
+#include <iostream>
 using namespace std;
 
 string Encounter::getDescription() const {
@@ -45,8 +46,10 @@ Encounter::Encounter(int combatPower, int loot, int damage) : combatPower(combat
 void Encounter::applyEvent(std::shared_ptr<Player> player) {
     if (player->getCombatPower() > this->combatPower) {
         player->winTurn(this->loot); // PRINT IN WIN TURN!!!!!
+        std::cout << getEncounterWonMessage(*player, this->loot);
     } else {
         player->loseTurn(this->damage); // PRINT IN LOSE TURN!!!!!
+        std::cout << getEncounterLostMessage(*player, this->damage);
     }
 }
 
