@@ -25,12 +25,18 @@ std::string Magician::getJobName() const
 }
 
 int Warrior::solarEclipse(Player *player) const{
+    if(player->getForce() == 0){
+        return 0;
+    }
     player->setForce(player->getForce() - Job::SOLAR_FORCE_AMOUNT);
     return -1 * Job::SOLAR_FORCE_AMOUNT;
 }
 
 
 int Archer::solarEclipse(Player *player) const{
+    if (player->getForce() == 0){
+        return 0;
+    }
     player->setForce(player->getForce() - Job::SOLAR_FORCE_AMOUNT);
     return -1 * Job::SOLAR_FORCE_AMOUNT;
 }

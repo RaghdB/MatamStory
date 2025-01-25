@@ -7,7 +7,9 @@
 
 
 void SolarEclipse::applyEvent(std::shared_ptr<Player> player) {
+    
     int effect = player->solarEclipse();
+
     std::cout << getSolarEclipseMessage(*player, effect) << std::endl << std::endl;
 }
 
