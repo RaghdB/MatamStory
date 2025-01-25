@@ -25,15 +25,15 @@ public:
 class Pack : public Encounter {
 
 public:
-    Pack(int combatPower, int loot, int damage, int members);
+    Pack(int combatPower, int loot, int damage);
     virtual string getDescription() const override;
     ~Pack() = default;
-    void addToPack(unique_ptr<Encounter> item);
+    void addToPack(std::unique_ptr<Encounter> item);
     virtual void applyEvent(std::shared_ptr<Player> player) override;
 
 private:    
-    int members;
-    std::vector<unique_ptr<Encounter>> pack;
+
+    std::vector<std::unique_ptr<Encounter>> pack;
 
 
 };

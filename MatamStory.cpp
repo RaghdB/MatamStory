@@ -538,7 +538,7 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(std::istream &player
     return resultQ;
 }
 
-EventFactory::EventFactory(const string &eventName, vector<string> eventsVec, std::vector<string>::iterator it) :
+EventFactory::EventFactory(const string &eventName, vector<string> eventsVec, std::vector<string>::iterator &it) :
      eventName(eventName), eventsVec(eventsVec), it(it)
 {
 }
@@ -562,22 +562,23 @@ std::unique_ptr<Event> EventFactory::create(){
     }
     
     if (this->eventName == "Balrog"){
-        return make_unique<Slime>(BALROG_POWER, BALROG_LOOT, BALROG_DMG);
+        return make_unique<Balrog>(BALROG_POWER, BALROG_LOOT, BALROG_DMG);
     }
 
     if(this->eventName == "Pack"){
-
-        this->it++;
-        int members = std::stoi(*it);
-        this->it--;
+        //my goal is to create a pack object that has a vector of everyone
 
         std::vector<int> packInformation(3);
+        //maybe here no need to copy the iterator
         std::vector<string>::iterator copyOfIt(this->it);
 
         
+        //create temp pack with all the correct information
         extractPackInformation(this->eventsVec, copyOfIt, packInformation);
+        unique_ptr<Pack> temp = make_unique<Pack>(packInformation[0], packInformation[1], packInformation[2]);
+        initPackVector(temp, this->eventsVec, this->it);
 
-        return make_unique<Pack>(packInformation[0], packInformation[1], packInformation[2],members);
+        return std::move(temp);
     }
 
     return nullptr;
@@ -608,6 +609,35 @@ void EventFactory::extractPackInformation(vector<string> &eventsVec,
 
         if (*it == "Pack"){
             extractPackInformation(eventsVec, it, result);
+            members--;
+            continue;
+        }
+        it++;
+        members--;
+    }
+}
+
+void EventFactory::initPackVector(unique_ptr<Pack> &pack, vector<string> &eventsVec, std::vector<string>::iterator &it){
+    it++;
+    int members = std::stoi(*it);
+    it++;
+    while (members != 0)
+    {
+        if (*it == "Snail"){
+            unique_ptr<Snail> snail = make_unique<Snail>(SNAIL_POWER, SNAIL_LOOT, SNAIL_DMG);
+            pack->addToPack(std::move(snail));
+        }
+        if (*it == "Slime"){
+            unique_ptr<Slime> slime = make_unique<Slime>(SLIME_POWER, SLIME_LOOT, SLIME_DMG);
+            pack->addToPack(std::move(slime));
+        }
+        if (*it == "Balrog"){
+            unique_ptr<Balrog> balrog = make_unique<Balrog>(BALROG_POWER, BALROG_LOOT, BALROG_DMG);
+            pack->addToPack(std::move(balrog));
+        }
+
+        if (*it == "Pack"){
+            initPackVector(pack, eventsVec, it);
             members--;
             continue;
         }

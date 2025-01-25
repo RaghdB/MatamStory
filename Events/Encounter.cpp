@@ -12,10 +12,10 @@ string Encounter::getDescription() const {
 
 
 string Pack::getDescription() const {
-    return "Pack of " + to_string(this->members) + " members " + Encounter::getDescription();
+    return "Pack of " + to_string(this->pack.size()) + " members " + Encounter::getDescription();
 }
 
-void Pack::addToPack(unique_ptr<Encounter> item){
+void Pack::addToPack(std::unique_ptr<Encounter> item){
     this->pack.push_back(std::move(item));
 }
 
@@ -25,8 +25,7 @@ void Pack::applyEvent(std::shared_ptr<Player> player){
     }
 }
 
-Pack::Pack(int combatPower, int loot, int damage, int members): Encounter(combatPower,loot,damage)
-    , members(members){
+Pack::Pack(int combatPower, int loot, int damage): Encounter(combatPower,loot,damage){
 }
 
 Snail::Snail(int combatPower, int loot, int damage) : Encounter(combatPower, loot, damage)

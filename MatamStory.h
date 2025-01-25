@@ -4,6 +4,7 @@
 #include <iostream>
 
 #include "Players/Player.h"
+#include "Events/Encounter.h"
 #include "Events/Event.h"
 #include <memory>
 #include <deque>
@@ -117,7 +118,7 @@ public:
 class EventFactory{
 
 public:
-    EventFactory(const string &eventName, vector<string> eventsVec, std::vector<string>::iterator it);
+    EventFactory(const string &eventName, vector<string> eventsVec, std::vector<string>::iterator &it);
     std::unique_ptr<Event> create();
 
 
@@ -126,7 +127,8 @@ private:
     string eventName;
     vector<string> eventsVec;
     static void extractPackInformation(vector<string> &eventsVec, std::vector<string>::iterator &it, vector<int> &result);
-    std::vector<string>::iterator it;
+    static void initPackVector(unique_ptr<Pack> &pack, vector<string> &eventsVec, std::vector<string>::iterator &it);
+    std::vector<string>::iterator &it;
     //unsigned ??
     //--------------------------
     static const int SNAIL_POWER;
