@@ -23,10 +23,10 @@ void Pack::applyEvent(std::shared_ptr<Player> player){
 
     if(player->getCombatPower() >  this->combatPower){
         player->winTurn(this->loot);
-        std::cout << getEncounterWonMessage(*player, this->loot);
+        std::cout << getEncounterWonMessage(*player, this->loot) << std::endl << std::endl;
     }else{
         player->loseTurn(this->damage); // PRINT IN LOSE TURN!!!!!
-        std::cout << getEncounterLostMessage(*player, this->damage);
+        std::cout << getEncounterLostMessage(*player, this->damage) << std::endl << std::endl;
     }
     for(auto it = this->pack.begin(); it != this->pack.end(); ++it){
         //change this
@@ -65,10 +65,10 @@ Encounter::Encounter(int combatPower, int loot, int damage) : combatPower(combat
 void Encounter::applyEvent(std::shared_ptr<Player> player) {
     if (player->getCombatPower() > this->combatPower) {
         player->winTurn(this->loot); // PRINT IN WIN TURN!!!!!
-        std::cout << getEncounterWonMessage(*player, this->loot);
+        std::cout << getEncounterWonMessage(*player, this->loot) << std::endl << std::endl;
     } else {
         player->loseTurn(this->damage); // PRINT IN LOSE TURN!!!!!
-        std::cout << getEncounterLostMessage(*player, this->damage);
+        std::cout << getEncounterLostMessage(*player, this->damage) << std::endl << std::endl;
     }
 }
 
