@@ -1,5 +1,6 @@
 #include "SpecialEvent.h"
 #include "Utilities.h"
+#include <iostream>
 
 
 
@@ -7,7 +8,7 @@
 
 void SolarEclipse::applyEvent(std::shared_ptr<Player> player) {
     int effect = player->solarEclipse();
-    getSolarEclipseMessage(*player, effect);
+    std::cout << getSolarEclipseMessage(*player, effect) << std::endl << std::endl;
 }
 
 string SolarEclipse::getDescription() const
@@ -17,7 +18,7 @@ string SolarEclipse::getDescription() const
 
 void PotionsMerchant::applyEvent(std::shared_ptr<Player> player) {
     int potions = player->buyPotions();
-    getPotionsPurchaseMessage(*player, potions);
+    std::cout << getPotionsPurchaseMessage(*player, potions) << std::endl << std::endl;
 }
 
 string PotionsMerchant::getDescription() const
