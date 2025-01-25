@@ -308,6 +308,7 @@ void MatamStory::updateLeaderBoard(){
     }
 }
 
+/*
 bool MatamStory::isValidPlayersFile(std::istream &playersStream)
 {
     
@@ -347,7 +348,7 @@ bool MatamStory::isValidPlayersFile(std::istream &playersStream)
 
     return true;
 }
-
+*/
 void MatamStory::play() {
     printStartMessage();
     /*===== TODO: Print start message entry for each player using "printStartPlayerEntry" =====*/
@@ -448,8 +449,7 @@ std::map<int, std::shared_ptr<Player>> MatamStory::initLeaderBoard(const std::de
     return leaderBoard;
 }
 
-std::deque<std::unique_ptr<Event>> MatamStory::initEvents(std::istream &eventsStream)
-{
+std::deque<std::unique_ptr<Event>> MatamStory::initEvents(std::istream &eventsStream){
 
     std::vector<std::string> eventsVec = extractToVector(eventsStream);
     if (!isEventsVecValid(eventsVec)){
@@ -470,34 +470,72 @@ std::deque<std::unique_ptr<Event>> MatamStory::initEvents(std::istream &eventsSt
 
     return resultDeque;
 }
-
+/*
 std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(std::istream &playersStream)
 {
-    std::deque<std::shared_ptr<Player>> resultQ;
+    std::deque<std::shared_ptr<Player>> resultQ; 
     bool flag = MatamStory::isValidPlayersFile(playersStream);
     if (flag == false)
     {
+        
         throw std::runtime_error("Players file is invalid");
     }
+
     
 
     std::string line;
     while (std::getline(playersStream, line)){
+        
         std::istringstream iss(line);
         std::string playerName, job, character;
         iss >> playerName >> job >> character;
-
+        
         PlayerFactory playerFactory(playerName, job, character);
         std::shared_ptr<Player> p1 =  playerFactory.create();
         
         resultQ.push_back(std::move(p1));
     }
+
     if (resultQ.size() >= 2 && resultQ.size() <= 6){
         return resultQ;
     }else{
-        throw std::runtime_error("Players file is invalid");
+        
+        throw std::runtime_error("Players file is invalid (wrong size)");
     }
     
+}*/
+//double check this
+std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(std::istream &playersStream){
+
+    std::deque<std::shared_ptr<Player>> resultQ;
+    std::string line;
+
+    while (std::getline(playersStream, line)){
+        std::istringstream iss(line);
+        std::string playerName, job, character;
+        if (!(iss >> playerName >> job >> character)){
+            throw std::runtime_error("Players file is invalid");
+        }
+        std::string test;
+        if (iss >> test){
+            throw std::runtime_error("Players file is invalid");
+        }
+        if (!isValidPlayerName(playerName) || !isValidJob(job) || !isValidCharacter(character)){
+            throw std::runtime_error("Players file is invalid");
+        }
+
+
+        PlayerFactory playerFactory(playerName, job, character);
+        std::shared_ptr<Player> p1 = playerFactory.create();
+        resultQ.push_back(std::move(p1));
+
+
+    }
+    if (resultQ.size() < 2 || resultQ.size() > 6){
+        throw std::runtime_error("Players file is invalid (wrong size)");
+    }
+
+    return resultQ;
 }
 
 EventFactory::EventFactory(const string &eventName, vector<string> eventsVec, std::vector<string>::iterator it) :
@@ -536,6 +574,7 @@ std::unique_ptr<Event> EventFactory::create(){
         std::vector<int> packInformation(3);
         std::vector<string>::iterator copyOfIt(this->it);
 
+        
         extractPackInformation(this->eventsVec, copyOfIt, packInformation);
 
         return make_unique<Pack>(packInformation[0], packInformation[1], packInformation[2],members);
@@ -582,8 +621,7 @@ bool MatamStory::check_winner() const{
 
     for (auto it = this->players.begin(); it != this->players.end(); ++it)
     {
-        if ((*it).get()->getHealthPoints() != DEAD)
-        {
+        if ((*it).get()->getHealthPoints() != DEAD){
             flag = true;
         }
         

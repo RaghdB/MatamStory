@@ -57,7 +57,7 @@ private:
     //------------------------------------------
     //might not make them not static
     
-    static bool isValidPlayersFile(std::istream &playersStream);
+    //static bool isValidPlayersFile(std::istream &playersStream);
     static bool isValidJob(const std::string &job);
     static bool isValidPlayerName(const std::string &name);
     static bool isValidCharacter(const std::string &character);
