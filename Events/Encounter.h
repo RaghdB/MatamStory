@@ -10,6 +10,7 @@ class Encounter : public Event {
 
 
 protected:
+    //unsigned and protected stuff
     int combatPower;
     unsigned int loot;
     unsigned int damage;
@@ -22,6 +23,7 @@ public:
     Encounter(int combatPower, int loot, int damage);
     virtual void applyEvent(std::shared_ptr<Player> player) override;
     virtual ~Encounter(){};
+    int getCombatPower() const;
 };
 
 
@@ -33,6 +35,7 @@ public:
     ~Pack() = default;
     void addToPack(std::unique_ptr<Encounter> item);
     virtual void applyEvent(std::shared_ptr<Player> player) override;
+    void updatePackPower();
 
 private:    
 

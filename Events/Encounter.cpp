@@ -21,17 +21,22 @@ void Pack::addToPack(std::unique_ptr<Encounter> item){
 
 void Pack::applyEvent(std::shared_ptr<Player> player){
 
-    if(player->getCombatPower() >  this->combatPower){
-        player->winTurn(this->loot);
-        std::cout << getEncounterWonMessage(*player, this->loot) << std::endl << std::endl;
-    }else{
-        player->loseTurn(this->damage); // PRINT IN LOSE TURN!!!!!
-        std::cout << getEncounterLostMessage(*player, this->damage) << std::endl << std::endl;
-    }
+    Encounter::applyEvent(player);
     for(auto it = this->pack.begin(); it != this->pack.end(); ++it){
-        //change this
+        
         (*it)->buff();
     }
+    updatePackPower();
+}
+
+void Pack::updatePackPower(){
+    int newPower = 0;
+    for (auto it = this->pack.begin(); it != this->pack.end(); ++it)
+    {
+        // change this
+        newPower += (*it)->getCombatPower();
+    }
+    this->combatPower = newPower;
 }
 
 Pack::Pack(int combatPower, int loot, int damage): Encounter(combatPower,loot,damage){
@@ -70,6 +75,10 @@ void Encounter::applyEvent(std::shared_ptr<Player> player) {
         player->loseTurn(this->damage); // PRINT IN LOSE TURN!!!!!
         std::cout << getEncounterLostMessage(*player, this->damage) << std::endl << std::endl;
     }
+}
+
+int Encounter::getCombatPower() const{
+    return this->combatPower;
 }
 
 Slime::Slime(int combatPower, int loot, int damage) : Encounter(combatPower, loot, damage) {
