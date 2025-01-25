@@ -265,32 +265,59 @@ void MatamStory::playRound() {
     printBarrier();
 }
 
-bool MatamStory::isGameOver() const {
-    /*===== TODO: Implement the game over condition =====*/
-    bool flag = true;
+// bool MatamStory::isGameOver() const {
+//     /*===== TODO: Implement the game over condition =====*/
+//     bool flag = true;
 
-    for (auto it = this->players.begin(); it != this->players.end(); ++it)
-    {
-        if((*it).get()->getHealthPoints() != DEAD){
-            flag = false;
-        }
-    }
-    if(flag){
-        return flag;
-    }
+//     for (auto it = this->players.begin(); it != this->players.end(); ++it)
+//     {
+//         if((*it).get()->getHealthPoints() != DEAD){
+//             flag = false;
+//         }
+//     }
+//     if(flag){
+//         return flag;
+//     }
 
-    for (auto it = this->players.begin(); it != this->players.end(); ++it)
+//     for (auto it = this->players.begin(); it != this->players.end(); ++it)
+//     {
+//         if ((*it).get()->getLevel() == WIN)
+//         {
+//             flag = true;
+//         }
+//     }
+
+//     return flag;
+//     /*===================================================*/
+// }
+bool MatamStory::isGameOver() const
+{
+    // Check if all players are dead
+    bool allDead = true;
+    for (const auto &player : players)
     {
-        if ((*it).get()->getLevel() == WIN)
+        if (player->getHealthPoints() != DEAD)
         {
-            flag = true;
+            allDead = false;
+            break;
+        }
+    }
+    if (allDead)
+    {
+        return true;
+    }
+
+    // Check if any alive player has reached level 10
+    for (const auto &player : players)
+    {
+        if (player->getHealthPoints() != DEAD && player->getLevel() == WIN)
+        {
+            return true;
         }
     }
 
-    return flag;
-    /*===================================================*/
+    return false;
 }
-
 void MatamStory::updateLeaderBoard(){
 
     std::vector<shared_ptr<Player>> tempVec(this->players.begin(), this->players.end());
@@ -360,10 +387,11 @@ void MatamStory::play() {
 
     /*=========================================================================================*/
     printBarrier();
-
+    
     while (!isGameOver()) {
         playRound();
     }
+    
 
     printGameOver();
     /*===== TODO: Print either a "winner" message or "no winner" message =====*/

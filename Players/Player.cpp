@@ -3,7 +3,7 @@
 #include "Character.h"
 
 Player::Player(const std::string &name,
-               unsigned int maxHP, unsigned int coins, std::unique_ptr<Job> job, std::unique_ptr<Character> character)
+               int maxHP, int coins, std::unique_ptr<Job> job, std::unique_ptr<Character> character)
     : name(name), currentHP(maxHP), maxHP(maxHP), coins(coins), job(std::move(job)), character(std::move(character))
 {
 
@@ -80,7 +80,7 @@ int Player::getCombatPower() const {
     return this->job->getCombatPower(this->getForce(), this->getLevel());
 }
 
-void Player::winTurn(unsigned loot)
+void Player::winTurn(int loot)
 {
     this->job->winTurn(this, loot);
     // print function here maybe?
@@ -92,11 +92,11 @@ void Player::levelUp() {
     this->level++;
 }
 
-void Player::loseTurn(unsigned damage) {
+void Player::loseTurn(int damage) {
     loseHP(damage);
 }
 
-void Player::loseHP(unsigned damage) {
+void Player::loseHP(int damage) {
     this->currentHP -= damage;
 
     if (this->currentHP < 0) {
@@ -104,7 +104,7 @@ void Player::loseHP(unsigned damage) {
     }
 }
 
-void Player::earn(unsigned loot) {
+void Player::earn(int loot) {
     this->coins += loot;
 }
 

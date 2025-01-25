@@ -58,14 +58,13 @@ public:
 
     int getCombatPower() const;
 
-    void winTurn(unsigned loot);
+    void winTurn(int loot);
 
     void levelUp();
-    void loseTurn(unsigned damage);
-    void loseHP(unsigned damage);
+    void loseTurn(int damage);
+    void loseHP(int damage);
 
-    void earn(unsigned loot);
-
+    void earn(int loot);
 
     //----------------------------
     void setForce(int force);
@@ -81,7 +80,7 @@ public:
 
     //ctor.
     Player(const std::string &name,
-           unsigned int maxHP, unsigned int coins, std::unique_ptr<Job> job, std::unique_ptr<Character> character);
+            int maxHP,  int coins, std::unique_ptr<Job> job, std::unique_ptr<Character> character);
 
 private:
     int const DEFAULT_LEVEL = 1;
@@ -89,11 +88,11 @@ private:
 
 
     string name;
-    unsigned int level;
-    unsigned int force;
-    unsigned int currentHP;
-    unsigned int maxHP;
-    unsigned int coins;
+    int level;
+    int force;
+    int currentHP;
+    int maxHP;
+    int coins;
 
     // Job job;
     std::unique_ptr<Job> job; // Pointer to the current strategy
