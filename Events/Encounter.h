@@ -1,7 +1,8 @@
 #pragma once
 
 #include "Event.h"
-
+#include <vector>
+#include <memory>
 class Encounter : public Event {
     //maybe no need for unsigned int check pdf
     int combatPower;
@@ -27,9 +28,12 @@ public:
     Pack(int combatPower, int loot, int damage, int members);
     virtual string getDescription() const override;
     ~Pack() = default;
+    void addToPack(unique_ptr<Encounter> item);
+    virtual void applyEvent(std::shared_ptr<Player> player) override;
+
 private:    
     int members;
-    
+    std::vector<unique_ptr<Encounter>> pack;
 
 
 };

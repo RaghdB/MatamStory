@@ -2,6 +2,7 @@
 #include <string> // Include this to use std::to_string
 #include <Utilities.h>
 #include <iostream>
+#include <memory>
 using namespace std;
 
 string Encounter::getDescription() const {
@@ -12,6 +13,16 @@ string Encounter::getDescription() const {
 
 string Pack::getDescription() const {
     return "Pack of " + to_string(this->members) + " members " + Encounter::getDescription();
+}
+
+void Pack::addToPack(unique_ptr<Encounter> item){
+    this->pack.push_back(std::move(item));
+}
+
+void Pack::applyEvent(std::shared_ptr<Player> player){
+    for (std::vector<unique_ptr<Encounter>>::iterator it = this->pack.begin(); it != this->pack.end(); ++it){
+        (*it)->applyEvent(player);
+    }
 }
 
 Pack::Pack(int combatPower, int loot, int damage, int members): Encounter(combatPower,loot,damage)
