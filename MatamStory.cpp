@@ -605,7 +605,7 @@ std::unique_ptr<Event> EventFactory::create(){
         extractPackInformation(this->eventsVec, copyOfIt, packInformation);
         unique_ptr<Pack> temp = make_unique<Pack>(packInformation[0], packInformation[1], packInformation[2]);
         initPackVector(temp, this->eventsVec, this->it);
-
+        this->it--;
         return std::move(temp);
     }
 
