@@ -56,5 +56,5 @@ void Job::winTurn(Player* player, int loot) {
 void Warrior::winTurn(Player* player, int loot) {
     player->levelUp();
     player->earn(loot);
-    player->loseHP(hpLossPerTurn);
+    player->loseHP(TEN_HP);
 }

@@ -49,7 +49,7 @@ public:
     int solarEclipse(Player *player) const override;
 
 private:
-    static const int hpLossPerTurn = 10;
+    static const int TEN_HP = 10;
 };
 
 class Magician : public Job {
