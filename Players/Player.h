@@ -80,7 +80,7 @@ public:
 
     //ctor.
     Player(const std::string &name,
-            int maxHP,  int coins, std::unique_ptr<Job> job, std::unique_ptr<Character> character);
+        int maxHP,  int coins, std::unique_ptr<Job> job, std::unique_ptr<Character> character);
 
 private:
     int const DEFAULT_LEVEL = 1;

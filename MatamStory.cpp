@@ -86,7 +86,7 @@ bool MatamStory::isEventsVecValid(std::vector<string> eventsVec){
                 continue;
         }
 
-        //if we reach this part of the code it means that the word must be the number of items in a pack
+        
         try{
             if(std::stoi(word) < 2){
 
@@ -165,7 +165,8 @@ bool MatamStory::packSize(std::vector<string> eventsVec){
     return true;
 }
 
-bool MatamStory::verifyPackSize(const std::vector<string> &eventsVec, std::vector<std::string>::iterator &it){
+bool MatamStory::verifyPackSize(const std::vector<string> &eventsVec,
+     std::vector<std::string>::iterator &it){
 
     if (it == eventsVec.end()){
         return false;
@@ -300,7 +301,8 @@ void MatamStory::updateLeaderBoard(){
 
     std::vector<shared_ptr<Player>> tempVec(this->players.begin(), this->players.end());
 
-    std::sort(tempVec.begin(), tempVec.end(), [](const std::shared_ptr<Player> p1, const std::shared_ptr<Player> p2)
+    std::sort(tempVec.begin(), tempVec.end(), [](const std::shared_ptr<Player>
+         p1, const std::shared_ptr<Player> p2)
               { return *p1 > *p2; });
 
 
@@ -376,15 +378,18 @@ std::shared_ptr<Player> PlayerFactory::create(){
 
     if(this->jobType == "Archer"){
 
-        return std::make_shared<Player>(this->playerName, DEFAULT_HP, ARCHER_COINS, std::move(j1), std::move(c1));
+        return std::make_shared<Player>(this->playerName, DEFAULT_HP,
+             ARCHER_COINS, std::move(j1), std::move(c1));
     }
 
     if (this->jobType == "Warrior"){
 
-        return std::make_shared<Player>(this->playerName, WARRIOR_HP, DEFAULT_COINS, std::move(j1), std::move(c1));
+        return std::make_shared<Player>(this->playerName,
+             WARRIOR_HP, DEFAULT_COINS, std::move(j1), std::move(c1));
     }
 
-    return std::make_shared<Player>(this->playerName, DEFAULT_HP, DEFAULT_COINS, std::move(j1), std::move(c1));
+    return std::make_shared<Player>(this->playerName, DEFAULT_HP,
+         DEFAULT_COINS, std::move(j1), std::move(c1));
 }
 
 
@@ -395,19 +400,24 @@ PlayerFactory::PlayerFactory(const string &name, string job, string character):
     playerName(name), jobType(job), character(character) {
 }
 
-std::map<int, std::shared_ptr<Player>> MatamStory::initLeaderBoard(const std::deque<std::shared_ptr<Player>> &playerDeque){
+std::map<int, std::shared_ptr<Player>> MatamStory::initLeaderBoard
+    (const std::deque<std::shared_ptr<Player>> &playerDeque){
+
     std::map<int, std::shared_ptr<Player>> leaderBoard;
     std::vector<std::shared_ptr<Player>> tempVec(playerDeque.begin(), playerDeque.end());
     // algorithm
-    std::sort(tempVec.begin(), tempVec.end(), [](const std::shared_ptr<Player> &p1, const std::shared_ptr<Player> &p2)
+    std::sort(tempVec.begin(), tempVec.end(), [](const std::shared_ptr<Player> 
+        &p1, const std::shared_ptr<Player> &p2)
               { return p2->getName() < p1->getName(); });
 
-    std::sort(tempVec.begin(), tempVec.end(), [](const std::shared_ptr<Player> &p1, const std::shared_ptr<Player> &p2)
+    std::sort(tempVec.begin(), tempVec.end(), [](const std::shared_ptr<Player> &p1
+        , const std::shared_ptr<Player> &p2)
           { return p2->getCoins() < p1->getCoins(); });
 
     int index = 1;
 
-    for (typename std::vector<std::shared_ptr<Player>>::iterator it = tempVec.begin(); it < tempVec.end(); it++){
+    for (typename std::vector<std::shared_ptr<Player>>::iterator it = 
+        tempVec.begin(); it < tempVec.end(); it++){
         leaderBoard[index++] = *it;
     }
     // players.erase(players.begin(), players.end());
@@ -471,7 +481,8 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(std::istream &player
     return resultQ;
 }
 
-EventFactory::EventFactory(const string &eventName, vector<string> eventsVec, std::vector<string>::iterator &it) :
+EventFactory::EventFactory(const string &eventName, vector<string> eventsVec,
+     std::vector<string>::iterator &it) :
      eventName(eventName), eventsVec(eventsVec), it(it){
 }
 
@@ -507,7 +518,8 @@ std::unique_ptr<Event> EventFactory::create(){
         
         //create temp pack with all the correct information
         extractPackInformation(this->eventsVec, copyOfIt, packInformation);
-        unique_ptr<Pack> temp = make_unique<Pack>(packInformation[0], packInformation[1], packInformation[2]);
+        unique_ptr<Pack> temp = make_unique<Pack>(packInformation[0], 
+            packInformation[1], packInformation[2]);
         initPackVector(temp, this->eventsVec, this->it);
         this->it--;
         return std::move(temp);
@@ -549,22 +561,29 @@ void EventFactory::extractPackInformation(vector<string> &eventsVec,
     }
 }
 
-void EventFactory::initPackVector(unique_ptr<Pack> &pack, vector<string> &eventsVec, std::vector<string>::iterator &it){
+void EventFactory::initPackVector(unique_ptr<Pack> &pack, 
+    vector<string> &eventsVec, std::vector<string>::iterator &it){
     it++;
     int members = std::stoi(*it);
     it++;
     while (members != 0)
     {
         if (*it == "Snail"){
-            unique_ptr<Snail> snail = make_unique<Snail>(SNAIL_POWER, SNAIL_LOOT, SNAIL_DMG);
+            unique_ptr<Snail> snail = make_unique<Snail>(SNAIL_POWER,
+                 SNAIL_LOOT, SNAIL_DMG);
+
             pack->addToPack(std::move(snail));
         }
         if (*it == "Slime"){
-            unique_ptr<Slime> slime = make_unique<Slime>(SLIME_POWER, SLIME_LOOT, SLIME_DMG);
+            unique_ptr<Slime> slime = make_unique<Slime>(SLIME_POWER,
+                 SLIME_LOOT, SLIME_DMG);
+
             pack->addToPack(std::move(slime));
         }
         if (*it == "Balrog"){
-            unique_ptr<Balrog> balrog = make_unique<Balrog>(BALROG_POWER, BALROG_LOOT, BALROG_DMG);
+            unique_ptr<Balrog> balrog = make_unique<Balrog>(BALROG_POWER, 
+                BALROG_LOOT, BALROG_DMG);
+                
             pack->addToPack(std::move(balrog));
         }
 

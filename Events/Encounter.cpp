@@ -59,8 +59,8 @@ string Balrog::getDescription() const{
     return "Balrog " + Encounter::getDescription();
 }
 
-Encounter::Encounter(int combatPower, int loot, int damage) : combatPower(combatPower), loot(loot),
-                                                              damage(damage) {
+Encounter::Encounter(int combatPower, int loot, int damage) : combatPower(combatPower),
+                         loot(loot), damage(damage) {
 }
 
 void Encounter::applyEvent(std::shared_ptr<Player> player) {

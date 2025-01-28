@@ -49,7 +49,8 @@ private:
 
 
     
-    static std::map<int, std::shared_ptr<Player>> initLeaderBoard(const std::deque<std::shared_ptr<Player>> &playerQueue);
+    static std::map<int, std::shared_ptr<Player>> initLeaderBoard
+        (const std::deque<std::shared_ptr<Player>> &playerQueue);
 
     static std::deque<std::unique_ptr<Event>> initEvents(std::istream &eventsStream);
 
@@ -69,7 +70,8 @@ private:
     static bool isEventsVecValid(std::vector<string> eventsVec);
     static bool isNumberAfterPack(std::vector<string> eventsVec);
     static bool packSize(std::vector<string> eventsVec);
-    static bool verifyPackSize(const std::vector<string> &eventsVec, std::vector<std::string>::iterator &it);
+    static bool verifyPackSize(const std::vector<string> &eventsVec,
+         std::vector<std::string>::iterator &it);
 
     static bool isDecimal(string word);
 
@@ -120,7 +122,9 @@ public:
 class EventFactory{
 
 public:
-    EventFactory(const string &eventName, vector<string> eventsVec, std::vector<string>::iterator &it);
+    EventFactory(const string &eventName, vector<string> eventsVec,
+         std::vector<string>::iterator &it);
+
     std::unique_ptr<Event> create();
 
 
@@ -128,10 +132,14 @@ private:
 
     string eventName;
     vector<string> eventsVec;
-    static void extractPackInformation(vector<string> &eventsVec, std::vector<string>::iterator &it, vector<int> &result);
-    static void initPackVector(unique_ptr<Pack> &pack, vector<string> &eventsVec, std::vector<string>::iterator &it);
+    static void extractPackInformation(vector<string> &eventsVec,
+         std::vector<string>::iterator &it, vector<int> &result);
+
+    static void initPackVector(unique_ptr<Pack> &pack,
+         vector<string> &eventsVec, std::vector<string>::iterator &it);
+
     std::vector<string>::iterator &it;
-    //unsigned ??
+    
     //--------------------------
     static const int SNAIL_POWER;
     static const int SNAIL_LOOT;

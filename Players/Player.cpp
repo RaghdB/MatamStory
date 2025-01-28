@@ -2,9 +2,10 @@
 #include "Job.h"
 #include "Character.h"
 
-Player::Player(const std::string &name,
-               int maxHP, int coins, std::unique_ptr<Job> job, std::unique_ptr<Character> character)
-    : name(name), currentHP(maxHP), maxHP(maxHP), coins(coins), job(std::move(job)), character(std::move(character)){
+Player::Player(const std::string &name, int maxHP, int coins, 
+    std::unique_ptr<Job> job, std::unique_ptr<Character> character): 
+        name(name), currentHP(maxHP), maxHP(maxHP), coins(coins), 
+            job(std::move(job)), character(std::move(character)){
 
     this->level = Player::DEFAULT_LEVEL;
     this->force = Player::DEFAULT_FORCE;
@@ -63,8 +64,9 @@ bool Player::isKnocked() const{
     return this->getHealthPoints() == 0;
 }
 string Player::getDescription() const{
-    return name + ", " + this->job->getJobName() + " with " + this->character->getCharacterName() +
-           " character (level " + std::to_string(level) + ", force " + std::to_string(force) + ")";
+    return name + ", " + this->job->getJobName() + " with " +
+             this->character->getCharacterName() +" character (level " +
+                 std::to_string(level) + ", force " + std::to_string(force) + ")";
 }
 
 int Player::getCombatPower() const {
