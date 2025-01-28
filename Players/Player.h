@@ -11,7 +11,7 @@ using std::string;
 class Player {
 public:
     int getMaxHP() const; // THIS NEEDS TO BE DELETED I THINK
-    void STATS_TEST() const; // THIS NEEDS TO BE DELETED after testing.
+    
 
     /**
      * Gets the description of the player

@@ -31,8 +31,7 @@ void Pack::applyEvent(std::shared_ptr<Player> player){
 
 void Pack::updatePackPower(){
     int newPower = 0;
-    for (auto it = this->pack.begin(); it != this->pack.end(); ++it)
-    {
+    for (auto it = this->pack.begin(); it != this->pack.end(); ++it){
         // change this
         newPower += (*it)->getCombatPower();
     }
@@ -42,12 +41,10 @@ void Pack::updatePackPower(){
 Pack::Pack(int combatPower, int loot, int damage): Encounter(combatPower,loot,damage){
 }
 
-Snail::Snail(int combatPower, int loot, int damage) : Encounter(combatPower, loot, damage)
-{
+Snail::Snail(int combatPower, int loot, int damage) : Encounter(combatPower, loot, damage){
 }
 
-string Snail::getDescription() const
-{
+string Snail::getDescription() const{
     return "Snail " + Encounter::getDescription();
 }
 
@@ -58,8 +55,7 @@ string Slime::getDescription() const {
 Balrog::Balrog(int combatPower, int loot, int damage) : Encounter(combatPower, loot, damage){
 }
 
-string Balrog::getDescription() const
-{
+string Balrog::getDescription() const{
     return "Balrog " + Encounter::getDescription();
 }
 

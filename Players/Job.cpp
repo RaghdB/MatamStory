@@ -15,12 +15,10 @@ std::string Warrior::getJobName() const {
     return "Warrior";
 }
 
-std::string Archer::getJobName() const
-{
+std::string Archer::getJobName() const{
     return "Archer";
 }
-std::string Magician::getJobName() const
-{
+std::string Magician::getJobName() const{
     return "Magician";
 }
 

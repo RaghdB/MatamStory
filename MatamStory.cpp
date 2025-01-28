@@ -35,21 +35,23 @@ const unsigned int PlayerFactory::DEFAULT_COINS = 10;
 const unsigned int PlayerFactory::DEFAULT_HP = 100;
 // <------------------------------------------------------------>
 
- bool MatamStory::isValidCharacter(const std::string &character)
- {
+bool MatamStory::isValidCharacter(const std::string &character){
      return (character == "Responsible" || character == "RiskTaking");
 }
-bool MatamStory::isValidJob(const std::string &job)
-{
+
+
+bool MatamStory::isValidJob(const std::string &job){
     return (job == "Magician" || job == "Warrior" || job == "Archer");
 }
-bool MatamStory::isValidPlayerName(const std::string &name)
-{
-    if (name.size() < 3 || name.size() > 15)
-        return false;
 
-    for (char ch : name)
-    {
+
+
+bool MatamStory::isValidPlayerName(const std::string &name){
+    if (name.size() < 3 || name.size() > 15){
+        return false;
+    }
+        
+    for (char ch : name){
         if (!EnglishCharChecker(ch))
             return false;
     }
@@ -57,19 +59,16 @@ bool MatamStory::isValidPlayerName(const std::string &name)
     return true;
 }
 
-bool MatamStory::EnglishCharChecker(int c)
-{
+bool MatamStory::EnglishCharChecker(int c){
     return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
 }
 
-std::vector<std::string> MatamStory::extractToVector(std::istream &eventsStream)
-{
+std::vector<std::string> MatamStory::extractToVector(std::istream &eventsStream){
 
     std::vector<std::string> result; 
     std::string str;
 
-    while (eventsStream >> str)
-    {
+    while (eventsStream >> str){
 
         result.push_back(str);
     }
@@ -114,8 +113,7 @@ bool MatamStory::isEventsVecValid(std::vector<string> eventsVec){
     return true;
 }
 
-bool MatamStory::isNumberAfterPack(std::vector<string> eventsVec)
-{
+bool MatamStory::isNumberAfterPack(std::vector<string> eventsVec){
     for (auto it = eventsVec.begin(); it != eventsVec.end(); ++it){
         
         if(*it == "Pack"){
@@ -167,31 +165,27 @@ bool MatamStory::packSize(std::vector<string> eventsVec){
     return true;
 }
 
-bool MatamStory::verifyPackSize(const std::vector<string> &eventsVec, std::vector<std::string>::iterator &it)
-{
-    if (it == eventsVec.end())
-    {
+bool MatamStory::verifyPackSize(const std::vector<string> &eventsVec, std::vector<std::string>::iterator &it){
+
+    if (it == eventsVec.end()){
         return false;
     }
+
     int packSize = std::stoi(*it);
     it++;
-    while (packSize)
-    {
-        if (it == eventsVec.end())
-        {
+
+    while (packSize){
+        if (it == eventsVec.end()){
             return false;
         }
 
-        if (*it == "SolarEclipse" || *it == "PotionsMerchant")
-        {
+        if (*it == "SolarEclipse" || *it == "PotionsMerchant"){
             return false;
         }
 
-        if (*it == "Pack")
-        {
+        if (*it == "Pack"){
             std::vector<std::string>::iterator next_it = it;
-            if (!verifyPackSize(eventsVec, ++next_it))
-            {
+            if (!verifyPackSize(eventsVec, ++next_it)){
                 return false;
             }
 
@@ -207,12 +201,9 @@ bool MatamStory::verifyPackSize(const std::vector<string> &eventsVec, std::vecto
     return true;
 }
 
-bool MatamStory::isDecimal(string word)
-{
-    for (char c : word)
-    {
-        if (c == '.')
-        {
+bool MatamStory::isDecimal(string word){
+    for (char c : word){
+        if (c == '.'){
             return true;
         }
     }
@@ -236,8 +227,7 @@ MatamStory::MatamStory(std::istream &eventsStream, std::istream &playersStream) 
     this->m_turnIndex = 1;
 }
 
-void MatamStory::playTurn(shared_ptr<Player> player)
-{
+void MatamStory::playTurn(shared_ptr<Player> player){
     /**
      * Steps to implement (there may be more, depending on your design):
      * 1. Get the next event from the events list
@@ -245,13 +235,11 @@ void MatamStory::playTurn(shared_ptr<Player> player)
      * 3. Play the event
      * 4. Print the turn outcome with "printTurnOutcome"
     */
-   //get raw ptr of the unique ptr
-   //might need to make modifications here
-   //Event *currEvent = (this->events[0].get());
+   
    printTurnDetails(this->m_turnIndex, *player, *this->events[0]);
    this->events[0]->applyEvent(player);
 
-   //might need to change this, look at mtm you
+
    events.push_back(std::move(events.front()));
    events.pop_front();
 
@@ -285,53 +273,23 @@ void MatamStory::playRound() {
     printBarrier();
 }
 
-// bool MatamStory::isGameOver() const {
-//     /*===== TODO: Implement the game over condition =====*/
-//     bool flag = true;
 
-//     for (auto it = this->players.begin(); it != this->players.end(); ++it)
-//     {
-//         if((*it).get()->getHealthPoints() != DEAD){
-//             flag = false;
-//         }
-//     }
-//     if(flag){
-//         return flag;
-//     }
-
-//     for (auto it = this->players.begin(); it != this->players.end(); ++it)
-//     {
-//         if ((*it).get()->getLevel() == WIN)
-//         {
-//             flag = true;
-//         }
-//     }
-
-//     return flag;
-//     /*===================================================*/
-// }
-bool MatamStory::isGameOver() const
-{
+bool MatamStory::isGameOver() const{
     // Check if all players are dead
     bool allDead = true;
-    for (const auto &player : players)
-    {
-        if (player->getHealthPoints() != DEAD)
-        {
+    for (const auto &player : players){
+        if (player->getHealthPoints() != DEAD){
             allDead = false;
             break;
         }
     }
-    if (allDead)
-    {
+    if (allDead){
         return true;
     }
 
     // Check if any alive player has reached level 10
-    for (const auto &player : players)
-    {
-        if (player->getHealthPoints() != DEAD && player->getLevel() == WIN)
-        {
+    for (const auto &player : players){
+        if (player->getHealthPoints() != DEAD && player->getLevel() == WIN){
             return true;
         }
     }
@@ -349,53 +307,11 @@ void MatamStory::updateLeaderBoard(){
     this->leaderBoard.clear(); 
     int index = 1;
     std::vector<std::shared_ptr<Player>>::iterator it;
-    for (it = tempVec.begin(); it < tempVec.end(); it++)
-    {
+    for (it = tempVec.begin(); it < tempVec.end(); it++){
         this->leaderBoard[index++] = *it;
     }
 }
 
-/*
-bool MatamStory::isValidPlayersFile(std::istream &playersStream)
-{
-    
-
-    std::string line;
-    while (std::getline(playersStream, line))
-    {
-        std::istringstream ss(line);
-        std::string playerName, role, behavior;
-
-        if (!(ss >> playerName >> role >> behavior))
-        {
-            return false;
-        }
-
-        std::string testStr;
-        if (ss >> testStr)
-        {
-            return false;
-        }
-
-        if (!isValidPlayerName(playerName))
-        {
-            return false;
-        }
-
-        if (!isValidJob(role))
-        {
-            return false;
-        }
-
-        if (!isValidCharacter(behavior))
-        {
-            return false;
-        }
-    }
-
-    return true;
-}
-*/
 void MatamStory::play() {
     printStartMessage();
     /*===== TODO: Print start message entry for each player using "printStartPlayerEntry" =====*/
@@ -424,26 +340,31 @@ void MatamStory::play() {
     /*========================================================================*/
 }
 
-std::unique_ptr<Character> PlayerFactory::getCharacter(const std::string &character)
-{
-    if (character == "Responsible")
-    {
+std::unique_ptr<Character> PlayerFactory::getCharacter(const std::string &character){
+    if (character == "Responsible"){
         return std::make_unique<Responsible>(); 
     }
-    else if (character == "RiskTaking")
-    {
+
+    else if (character == "RiskTaking"){
         return std::make_unique<RiskTaking>(); 
     }
+
     return nullptr; 
 }
 
 std::unique_ptr<Job> PlayerFactory::getJob(const string &jobType) {
     if (jobType == "Warrior") {
+
         return std::make_unique<Warrior>();
+
     } else if (jobType == "Archer") {
+
         return std::make_unique<Archer>();
+
     } else if (jobType == "Magician") {
+
         return std::make_unique<Magician>();
+
     }
     return nullptr;
 }
@@ -458,8 +379,7 @@ std::shared_ptr<Player> PlayerFactory::create(){
         return std::make_shared<Player>(this->playerName, DEFAULT_HP, ARCHER_COINS, std::move(j1), std::move(c1));
     }
 
-    if (this->jobType == "Warrior")
-    {
+    if (this->jobType == "Warrior"){
 
         return std::make_shared<Player>(this->playerName, WARRIOR_HP, DEFAULT_COINS, std::move(j1), std::move(c1));
     }
@@ -475,8 +395,7 @@ PlayerFactory::PlayerFactory(const string &name, string job, string character):
     playerName(name), jobType(job), character(character) {
 }
 
-std::map<int, std::shared_ptr<Player>> MatamStory::initLeaderBoard(const std::deque<std::shared_ptr<Player>> &playerDeque)
-{
+std::map<int, std::shared_ptr<Player>> MatamStory::initLeaderBoard(const std::deque<std::shared_ptr<Player>> &playerDeque){
     std::map<int, std::shared_ptr<Player>> leaderBoard;
     std::vector<std::shared_ptr<Player>> tempVec(playerDeque.begin(), playerDeque.end());
     // algorithm
@@ -488,8 +407,7 @@ std::map<int, std::shared_ptr<Player>> MatamStory::initLeaderBoard(const std::de
 
     int index = 1;
 
-    for (typename std::vector<std::shared_ptr<Player>>::iterator it = tempVec.begin(); it < tempVec.end(); it++)
-    {
+    for (typename std::vector<std::shared_ptr<Player>>::iterator it = tempVec.begin(); it < tempVec.end(); it++){
         leaderBoard[index++] = *it;
     }
     // players.erase(players.begin(), players.end());
@@ -518,41 +436,8 @@ std::deque<std::unique_ptr<Event>> MatamStory::initEvents(std::istream &eventsSt
 
     return resultDeque;
 }
-/*
-std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(std::istream &playersStream)
-{
-    std::deque<std::shared_ptr<Player>> resultQ; 
-    bool flag = MatamStory::isValidPlayersFile(playersStream);
-    if (flag == false)
-    {
-        
-        throw std::runtime_error("Invalid Players File");
-    }
 
-    
 
-    std::string line;
-    while (std::getline(playersStream, line)){
-        
-        std::istringstream iss(line);
-        std::string playerName, job, character;
-        iss >> playerName >> job >> character;
-        
-        PlayerFactory playerFactory(playerName, job, character);
-        std::shared_ptr<Player> p1 =  playerFactory.create();
-        
-        resultQ.push_back(std::move(p1));
-    }
-
-    if (resultQ.size() >= 2 && resultQ.size() <= 6){
-        return resultQ;
-    }else{
-        
-        throw std::runtime_error("Invalid Players File (wrong size)");
-    }
-    
-}*/
-//double check this
 std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(std::istream &playersStream){
 
     std::deque<std::shared_ptr<Player>> resultQ;
@@ -587,8 +472,7 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(std::istream &player
 }
 
 EventFactory::EventFactory(const string &eventName, vector<string> eventsVec, std::vector<string>::iterator &it) :
-     eventName(eventName), eventsVec(eventsVec), it(it)
-{
+     eventName(eventName), eventsVec(eventsVec), it(it){
 }
 
 std::unique_ptr<Event> EventFactory::create(){

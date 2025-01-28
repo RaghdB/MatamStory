@@ -13,8 +13,7 @@ void SolarEclipse::applyEvent(std::shared_ptr<Player> player) {
     std::cout << getSolarEclipseMessage(*player, effect) << std::endl << std::endl;
 }
 
-string SolarEclipse::getDescription() const
-{
+string SolarEclipse::getDescription() const {
     return "SolarEclipse";
 }
 
