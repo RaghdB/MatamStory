@@ -270,6 +270,7 @@ void MatamStory::playRound() {
         printLeaderBoardEntry(leaderBoardEntry.first, *(leaderBoardEntry.second));
     }
 
+
     /*=======================================================================================*/
 
     printBarrier();
