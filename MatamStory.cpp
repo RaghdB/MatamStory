@@ -265,8 +265,9 @@ void MatamStory::playRound() {
     /*===== TODO: Print leaderboard entry for each player using "printLeaderBoardEntry" =====*/
 
     
-    for (const auto &[rank, player] : this->leaderBoard){
-        printLeaderBoardEntry(rank, *player);
+    
+    for (std::pair<const int, std::shared_ptr<Player>> leaderBoardEntry : this->leaderBoard){
+        printLeaderBoardEntry(leaderBoardEntry.first, *(leaderBoardEntry.second));
     }
 
     /*=======================================================================================*/
