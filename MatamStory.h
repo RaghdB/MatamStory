@@ -71,6 +71,8 @@ private:
     static bool packSize(std::vector<string> eventsVec);
     static bool verifyPackSize(const std::vector<string> &eventsVec, std::vector<std::string>::iterator &it);
 
+    static bool isDecimal(string word);
+
     //------------------------------------------
 
 public:

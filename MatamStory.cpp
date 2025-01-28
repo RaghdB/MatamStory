@@ -97,7 +97,9 @@ bool MatamStory::isEventsVecValid(std::vector<string> eventsVec){
         }catch(...){
             return false;
         }
-
+        if(isDecimal(word)){
+            return false;
+        }
     }
 
     if (!isNumberAfterPack(eventsVec)){
@@ -203,6 +205,18 @@ bool MatamStory::verifyPackSize(const std::vector<string> &eventsVec, std::vecto
     }
 
     return true;
+}
+
+bool MatamStory::isDecimal(string word)
+{
+    for (char c : word)
+    {
+        if (c == '.')
+        {
+            return true;
+        }
+    }
+    return false;
 }
 
 MatamStory::MatamStory(std::istream &eventsStream, std::istream &playersStream) {
