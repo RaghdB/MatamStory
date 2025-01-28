@@ -142,14 +142,14 @@ bool MatamStory::isNumberAfterPack(std::vector<string> eventsVec){
                 it++;
             }
         }catch(...){
-            //not a number irreleant
+            
             continue;
         }
     }
 
     return true;
 }
-// std::vector<std::string>::iterator &it
+
 bool MatamStory::packSize(std::vector<string> eventsVec){
 
 
@@ -264,7 +264,7 @@ void MatamStory::playRound() {
     this->updateLeaderBoard();
     /*===== TODO: Print leaderboard entry for each player using "printLeaderBoardEntry" =====*/
 
-    //might change later
+    
     for (const auto &[rank, player] : this->leaderBoard){
         printLeaderBoardEntry(rank, *player);
     }
@@ -276,7 +276,7 @@ void MatamStory::playRound() {
 
 
 bool MatamStory::isGameOver() const{
-    // Check if all players are dead
+    
     bool allDead = true;
     for (const auto &player : players){
         if (player->getHealthPoints() != DEAD){
@@ -288,7 +288,7 @@ bool MatamStory::isGameOver() const{
         return true;
     }
 
-    // Check if any alive player has reached level 10
+    
     for (const auto &player : players){
         if (player->getHealthPoints() != DEAD && player->getLevel() == WIN){
             return true;
@@ -420,7 +420,7 @@ std::map<int, std::shared_ptr<Player>> MatamStory::initLeaderBoard
         tempVec.begin(); it < tempVec.end(); it++){
         leaderBoard[index++] = *it;
     }
-    // players.erase(players.begin(), players.end());
+    
 
     return leaderBoard;
 }
@@ -435,7 +435,7 @@ std::deque<std::unique_ptr<Event>> MatamStory::initEvents(std::istream &eventsSt
     std::deque<std::unique_ptr<Event>> resultDeque;
 
     for (std::vector<string>::iterator it = eventsVec.begin(); it != eventsVec.end(); ++it){
-        //must skip the pack.
+        
         EventFactory eventFactory(*it, eventsVec,it);
         unique_ptr<Event> ev = eventFactory.create();
         resultDeque.push_back(std::move(ev));
@@ -509,14 +509,14 @@ std::unique_ptr<Event> EventFactory::create(){
     }
 
     if(this->eventName == "Pack"){
-        //my goal is to create a pack object that has a vector of everyone
+        
 
         std::vector<int> packInformation(3);
-        //maybe here no need to copy the iterator
+        
         std::vector<string>::iterator copyOfIt(this->it);
 
         
-        //create temp pack with all the correct information
+        
         extractPackInformation(this->eventsVec, copyOfIt, packInformation);
         unique_ptr<Pack> temp = make_unique<Pack>(packInformation[0], 
             packInformation[1], packInformation[2]);
