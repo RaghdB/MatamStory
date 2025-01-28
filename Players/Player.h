@@ -56,24 +56,32 @@ public:
     */
     int getCoins() const;
 
+    //returns combat power based on the job
     int getCombatPower() const;
-
+    //wins a turn and earns loot, levels up, based on the job
     void winTurn(int loot);
-
+    //adds 1 level to the player
     void levelUp();
+    //loses turn -> loses hp
     void loseTurn(int damage);
+    //takes out "damage" out of the current hp
     void loseHP(int damage);
-
+    //adds "loot" amount to coins
     void earn(int loot);
 
-    //----------------------------
+    //---------setters--------------
     void setForce(int force);
     void setHP(int hp);
     void setCoins(int coins);
+    //---------------------
+    //applies solarEclipse on player based on his job
     int solarEclipse();
+    //applies potionsMerchant on the player based on his character
     int buyPotions();
+    //returns true if the player's current health is 0
     bool isKnocked() const;
     //---------------------------
+    //operators to compare players (used for leaderboard implementation)
     friend bool operator<(const Player &p1, const Player &p2);
     friend bool operator>(const Player &p1, const Player &p2);
     //--------------------------
@@ -83,10 +91,11 @@ public:
         int maxHP,  int coins, std::unique_ptr<Job> job, std::unique_ptr<Character> character);
 
 private:
+    //consts to help with the class's function implementations
     int const DEFAULT_LEVEL = 1;
     int const DEFAULT_FORCE = 5;
 
-
+    //fields of the class
     string name;
     int level;
     int force;
@@ -94,8 +103,8 @@ private:
     int maxHP;
     int coins;
 
-    // Job job;
-    std::unique_ptr<Job> job; // Pointer to the current strategy
-    std::unique_ptr<Character> character; // Pointer to the current strategy
-    // Character character;
+    //two fields to implement strategy design pattern
+    std::unique_ptr<Job> job; 
+    std::unique_ptr<Character> character; 
+    
 };
