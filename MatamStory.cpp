@@ -105,7 +105,7 @@ bool MatamStory::isEventsVecValid(std::vector<string> eventsVec){
     }
 
     if(!packSize(eventsVec)){
-
+        return false;
     }
 
 
@@ -165,45 +165,51 @@ bool MatamStory::packSize(std::vector<string> eventsVec){
     return true;
 }
 
-bool MatamStory::verifyPackSize(std::vector<string> eventsVec, std::vector<std::string>::iterator &it)
+bool MatamStory::verifyPackSize(const std::vector<string> &eventsVec, std::vector<std::string>::iterator &it)
 {
+    if (it == eventsVec.end())
+    {
+        return false;
+    }
     int packSize = std::stoi(*it);
     it++;
     while (packSize)
     {
-        if (it == eventsVec.end()){
-            return false; 
-        }
-            
-
-        if (*it == "SolarEclipse" || *it == "PotionsMerchant"){
+        if (it == eventsVec.end())
+        {
             return false;
         }
-            
 
-        if (*it == "Pack"){
-            std::vector<std::string>::iterator next_it = it; 
-            if (!verifyPackSize(eventsVec, ++next_it)){
+        if (*it == "SolarEclipse" || *it == "PotionsMerchant")
+        {
+            return false;
+        }
+
+        if (*it == "Pack")
+        {
+            std::vector<std::string>::iterator next_it = it;
+            if (!verifyPackSize(eventsVec, ++next_it))
+            {
                 return false;
             }
-                
-            it = next_it; 
-            --packSize;   
+
+            it = next_it;
+            --packSize;
             continue;
         }
 
-        ++it; 
-        --packSize; 
+        ++it;
+        --packSize;
     }
 
     return true;
-    
 }
 
 MatamStory::MatamStory(std::istream &eventsStream, std::istream &playersStream) {
     /*===== TODO: Open and read events file =====*/
 
     /*==========================================*/
+    
     this->events = initEvents(eventsStream);
 
     /*===== TODO: Open and Read players file =====*/
@@ -560,7 +566,7 @@ std::deque<std::shared_ptr<Player>> MatamStory::initPlayers(std::istream &player
 
     }
     if (resultQ.size() < 2 || resultQ.size() > 6){
-        throw std::runtime_error("Invalid Players File (wrong size)");
+        throw std::runtime_error("Invalid Players File");
     }
 
     return resultQ;
