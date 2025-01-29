@@ -1,0 +1,1068 @@
+* commit 7b03720d60704015837e4449a8d7ef5aa7bbf917
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Wed Jan 29 03:17:17 2025 +0200
+| 
+|     Remove Tests folder
+| 
+|  tests/test1.events   |  5 ---
+|  tests/test1.expected | 96 --------------------------------------------------
+|  tests/test1.players  |  3 --
+|  tests/test2.events   |  4 ---
+|  tests/test2.expected |  1 -
+|  tests/test2.players  |  3 --
+|  tests/test3.events   |  5 ---
+|  tests/test3.expected |  1 -
+|  tests/test3.players  |  2 --
+|  9 files changed, 120 deletions(-)
+| 
+* commit b9d93fd96624e456f2fefbc1e42fad294449f5fb
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Wed Jan 29 03:16:00 2025 +0200
+| 
+|     Tidy up
+| 
+|  .gitmodules |   6 ------
+|  dry.pdf     | Bin 0 -> 2744898 bytes
+|  2 files changed, 6 deletions(-)
+| 
+* commit 7ba7824749036747862ccfcc1268e2b685d87c01
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Wed Jan 29 03:14:31 2025 +0200
+| 
+|     Tidy up Repo + add dry.pdf
+| 
+|  CMakeLists.txt     |  47 ----
+|  MatamGenericTester |   1 -
+|  MatamStory         | Bin 398296 -> 0 bytes
+|  MatamStoryTest     | Bin 1477416 -> 0 bytes
+|  README.md          |   7 -
+|  TechnionMatam      |   1 -
+|  UML_HW4.drawio     | 369 ------------------------------
+|  Utilities.cpp      | 117 ----------
+|  Utilities.h        | 146 ------------
+|  main.cpp           |  40 ----
+|  test1.out          |   1 -
+|  test_results.html  | 626 ---------------------------------------------------
+|  12 files changed, 1355 deletions(-)
+| 
+* commit a51f73dcc096d1520a5f0922c19a7113f3b0c6fc
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Tue Jan 28 23:19:50 2025 +0200
+| 
+|     code refining, last touches
+| 
+|  MatamStory.cpp | 1 +
+|  1 file changed, 1 insertion(+)
+| 
+* commit 1cf193b7d17d3f413cceb6b97c61b25b90925b90
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Tue Jan 28 23:19:19 2025 +0200
+| 
+|     code refining, last touched
+| 
+|  MatamStory.cpp | 5 +++--
+|  1 file changed, 3 insertions(+), 2 deletions(-)
+| 
+* commit b2f8ea80ed73f3ce7abb2ba76b46b30d58727a7f
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Tue Jan 28 22:21:50 2025 +0200
+| 
+|     add comments to .h files
+| 
+|  Events/Encounter.h    | 31 ++++++++++++++++++++++-------
+|  Events/Event.h        |  5 +++++
+|  Events/SpecialEvent.h | 15 ++++++++++++--
+|  MatamStory.h          | 53 +++++++++++++++++++++++++++++++++----------------
+|  Players/Character.h   | 14 +++++++++++++
+|  Players/Player.h      | 27 ++++++++++++++++---------
+|  6 files changed, 110 insertions(+), 35 deletions(-)
+| 
+* commit f86764828ed3965e66b59dafb0edb38994f0f14b
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Tue Jan 28 20:40:39 2025 +0200
+| 
+|     remove comments from cpp files
+| 
+|  Events/Encounter.cpp |  6 +++---
+|  MatamStory.cpp       | 20 ++++++++++----------
+|  2 files changed, 13 insertions(+), 13 deletions(-)
+| 
+* commit 5800a1cc8e0e83b830bb1abc67414c2f7e930bb8
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Tue Jan 28 20:33:29 2025 +0200
+| 
+|     enforce line limit coding convention of 100 characters
+| 
+|  Events/Encounter.cpp |  4 ++--
+|  MatamStory.cpp       | 51 ++++++++++++++++++++++++++++++++++----------------
+|  MatamStory.h         | 20 ++++++++++++++------
+|  Players/Player.cpp   | 12 +++++++-----
+|  Players/Player.h     |  2 +-
+|  5 files changed, 59 insertions(+), 30 deletions(-)
+| 
+* commit dfe6874db07c83e86a12cb0a90f7a390bce7fe53
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Tue Jan 28 20:20:10 2025 +0200
+| 
+|     curly brackets coding convention
+| 
+|  Events/Encounter.cpp    |  12 +--
+|  Events/SpecialEvent.cpp |   3 +-
+|  MatamStory.cpp          | 226 +++++++++++-----------------------------------
+|  Players/Job.cpp         |   6 +-
+|  Players/Player.cpp      |  53 ++++-------
+|  Players/Player.h        |   2 +-
+|  6 files changed, 81 insertions(+), 221 deletions(-)
+| 
+* commit a76aab866de1c44cdfc6a55d7e697942813a72f0
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Tue Jan 28 19:45:09 2025 +0200
+| 
+|     const coding convention
+| 
+|  Players/Job.cpp | 2 +-
+|  Players/Job.h   | 2 +-
+|  2 files changed, 2 insertions(+), 2 deletions(-)
+| 
+* commit fbf2951152520b891e7bd3f278e1bfdfe27798ed
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Tue Jan 28 18:21:06 2025 +0200
+| 
+|     handle invalid pack size (2.0 2.22 is invalid)
+| 
+|  MatamStory.cpp | 16 +++++++++++++++-
+|  MatamStory.h   |  2 ++
+|  2 files changed, 17 insertions(+), 1 deletion(-)
+| 
+* commit a89d98fc790a44383d6fb87ce68e06cd5ce66a18
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Tue Jan 28 17:28:44 2025 +0200
+| 
+|     fix packSize function
+| 
+|  MatamStory.cpp | 40 +++++++++++++++++++++++-----------------
+|  MatamStory.h   |  2 +-
+|  2 files changed, 24 insertions(+), 18 deletions(-)
+| 
+* commit 127e6071d55f99d682206983012f5709a71b2142
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Sun Jan 26 01:55:01 2025 +0200
+| 
+|     fix negative force
+| 
+|  Events/SpecialEvent.cpp |   2 ++
+|  MatamStory              | Bin 398296 -> 398296 bytes
+|  MatamStoryTest          | Bin 1477376 -> 1477416 bytes
+|  Players/Job.cpp         |   6 ++++++
+|  test_results.html       |  44 +++++++++++++++++++++-----------------------
+|  5 files changed, 29 insertions(+), 23 deletions(-)
+| 
+* commit 2f3020218dc2214ba2febdf4d6379935d83be705
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Sun Jan 26 00:31:56 2025 +0200
+| 
+|     fix check_winner() function
+| 
+|  MatamStory        | Bin 398296 -> 398296 bytes
+|  MatamStory.cpp    |   2 +-
+|  MatamStoryTest    | Bin 1477376 -> 1477376 bytes
+|  TechnionMatam     |   2 +-
+|  test_results.html |  38 +++++++++++++++++++++++---------------
+|  5 files changed, 25 insertions(+), 17 deletions(-)
+| 
+* commit 78fb68309b14d61f8ac6135b24bc579c9833cd09
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Sun Jan 26 00:17:16 2025 +0200
+| 
+|     fix balrog in pack power buff after encounter
+| 
+|  .gitmodules          |   6 +
+|  Events/Encounter.cpp |  25 +-
+|  Events/Encounter.h   |   3 +
+|  MatamGenericTester   |   1 +
+|  MatamStory           | Bin 398184 -> 398296 bytes
+|  MatamStoryTest       | Bin 0 -> 1477376 bytes
+|  TechnionMatam        |   1 +
+|  test1.out            |   2 +-
+|  test_results.html    | 620 +++++++++++++++++++++++++++++++++++++++++++++++++
+|  9 files changed, 649 insertions(+), 9 deletions(-)
+| 
+* commit 6b10d5f1bfa78cd6d351e65f4cc39d9b33c5b7bd
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Sat Jan 25 05:57:45 2025 +0200
+| 
+|     added more new line print formatting
+| 
+|  Events/SpecialEvent.cpp | 5 +++--
+|  1 file changed, 3 insertions(+), 2 deletions(-)
+| 
+* commit 48beeac9d822efb816a1199288462c1263eb70f4
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Sat Jan 25 05:42:59 2025 +0200
+| 
+|     Fix print new lines format
+| 
+|  Events/Encounter.cpp | 8 ++++----
+|  1 file changed, 4 insertions(+), 4 deletions(-)
+| 
+* commit f797ef080610825cca673869cc8901f57f0b96d3
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Sat Jan 25 05:38:07 2025 +0200
+| 
+|     Remove Testing file
+| 
+|  testing.cpp | 40 ----------------------------------------
+|  1 file changed, 40 deletions(-)
+| 
+* commit 437d271c75c367843cb9cb3a1bf0d211aafcaa81
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Sat Jan 25 05:31:36 2025 +0200
+| 
+|     Fix print format
+| 
+|  MatamStory.cpp | 16 ++++++++--------
+|  1 file changed, 8 insertions(+), 8 deletions(-)
+| 
+* commit c546ed1ea93db0d6150d6b6ccbd550efc4bc61d0
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Sat Jan 25 05:27:16 2025 +0200
+| 
+|     Factory Create method fix
+| 
+|  CMakeLists.txt | 8 +++++---
+|  MatamStory.cpp | 2 +-
+|  2 files changed, 6 insertions(+), 4 deletions(-)
+| 
+* commit 90919f686eb8420793e24b2216fdbb8b3ecb0b51
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Sat Jan 25 04:40:29 2025 +0200
+| 
+|     unsigned eradication from player class, and re write gameOver() func
+| 
+|  MatamStory         | Bin 398184 -> 398184 bytes
+|  MatamStory.cpp     |  60 +++++++++++++++++++++++++++++++++++++--------------
+|  Players/Player.cpp |  10 ++++-----
+|  Players/Player.h   |  21 +++++++++---------
+|  4 files changed, 59 insertions(+), 32 deletions(-)
+| 
+* commit de579be35631b4429c4573611dd60d3d06f426e7
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Sat Jan 25 04:30:55 2025 +0200
+| 
+|     temporary solution for buff
+| 
+|  Events/Encounter.cpp |  23 ++++++++++++++++++-----
+|  Events/Encounter.h   |  15 ++++++++++-----
+|  MatamStory           | Bin 398144 -> 398184 bytes
+|  3 files changed, 28 insertions(+), 10 deletions(-)
+| 
+* commit b013c539bfc3c8d3356588e291b0d1c03b926a9f
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Sat Jan 25 04:07:19 2025 +0200
+| 
+|     implement initPackVector function
+| 
+|  Events/Encounter.cpp |   7 +++----
+|  Events/Encounter.h   |   8 ++++----
+|  MatamStory           | Bin 360552 -> 398144 bytes
+|  MatamStory.cpp       |  44 +++++++++++++++++++++++++++++++++++++-------
+|  MatamStory.h         |   6 ++++--
+|  5 files changed, 48 insertions(+), 17 deletions(-)
+| 
+* commit 7202e99c9ffa758ba4d647cc05d06be5f22fc6e1
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Sat Jan 25 03:29:34 2025 +0200
+| 
+|     implement composite design pattern for pack and encounter classes
+| 
+|  Events/Encounter.cpp | 11 +++++++++++
+|  Events/Encounter.h   |  8 ++++++--
+|  2 files changed, 17 insertions(+), 2 deletions(-)
+| 
+* commit 91c47b41bc4b983a4ad8481b4d0714ad359c629e
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Sat Jan 25 03:19:04 2025 +0200
+| 
+|     fix logic of the function initPlayers
+| 
+|  MatamStory     | Bin 360616 -> 360552 bytes
+|  MatamStory.cpp |  56 ++++++++++++++++++++++++++++++++++++++++++++++---------
+|  MatamStory.h   |   2 +-
+|  3 files changed, 48 insertions(+), 10 deletions(-)
+| 
+* commit 1bdd155faf65edfe41dcdd5bc64a66c9a3f3798f
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Sat Jan 25 03:09:11 2025 +0200
+| 
+|     fix compilation error
+| 
+|  Events/SpecialEvent.cpp | 11 +++++++++--
+|  Players/Character.cpp   |  2 +-
+|  2 files changed, 10 insertions(+), 3 deletions(-)
+| 
+* commit 581cc7701cd46f9e674c9d6185ec88e73d582716
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Sat Jan 25 03:07:42 2025 +0200
+| 
+|     print potion and solar msgs
+| 
+|  Players/Character.cpp | 17 +++++++++--------
+|  Players/Character.h   |  6 +++---
+|  Players/Job.cpp       | 24 +++++++++++++++---------
+|  Players/Job.h         |  8 ++++----
+|  Players/Player.cpp    |  8 ++++----
+|  Players/Player.h      |  4 ++--
+|  6 files changed, 37 insertions(+), 30 deletions(-)
+| 
+* commit ced5472d912e3164761d4935f92be052cf609a66
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Sat Jan 25 02:54:52 2025 +0200
+| 
+|     print Encounter msgs, in case of win or lose
+| 
+|  Events/Encounter.cpp | 5 ++++-
+|  1 file changed, 4 insertions(+), 1 deletion(-)
+|   
+*   commit cf915e40a6bc84f1b49488ad2ec6575c89cdad8a
+|\  Merge: 2f4b38a 8465ef7
+| | Author: Raghd <raghd.boulos@gmail.com>
+| | Date:   Fri Jan 24 22:06:47 2025 +0200
+| | 
+| |     Merge branch 'FactoryFixing'
+| |     
+| |     # Conflicts:
+| |     #       MatamStory.cpp
+| |     #       Players/Character.h
+| |     #       Players/Job.h
+| | 
+| * commit 8465ef75fcfefaa1e5dc39b29637d379704d06d2
+| | Author: Raghd <raghd.boulos@gmail.com>
+| | Date:   Fri Jan 24 20:11:10 2025 +0200
+| | 
+| |     - Add "override" to function declration
+| |     - change compiler version from 14 to 17
+| |     - add std:: namespace in MatamStory.cpp
+| |     - Set Magic Numbers values in .cpp instead of .h
+| | 
+| |  CMakeLists.txt      |  2 +-
+| |  MatamStory.cpp      | 24 +++++++++++++++++++++++-
+| |  MatamStory.h        | 26 +++++++++++++-------------
+| |  Players/Character.h |  4 ++--
+| |  Players/Job.h       |  6 +++---
+| |  testing.cpp         | 35 +++++++++++++++++++----------------
+| |  6 files changed, 61 insertions(+), 36 deletions(-)
+| | 
+* | commit 2f4b38a5b3658b1b9b5f83ba0d6df76d3e4a766f
+| | Author: Francis-Halloun <Francishalloun@gmail.com>
+| | Date:   Fri Jan 24 21:30:43 2025 +0200
+| | 
+| |     coding conventions
+| | 
+| |  Events/Encounter.h    |   2 +-
+| |  MatamStory            | Bin 0 -> 360616 bytes
+| |  MatamStory.cpp        |  29 ++++++++++++++++++++++++-----
+| |  MatamStory.h          |  26 +++++++++++++-------------
+| |  Players/Character.cpp |   4 ----
+| |  Players/Character.h   |  12 +++++++-----
+| |  Players/Job.cpp       |   3 ---
+| |  Players/Job.h         |  19 ++++++++++++-------
+| |  Players/Player.cpp    |   5 ++++-
+| |  test1.out             |   1 +
+| |  10 files changed, 62 insertions(+), 39 deletions(-)
+| | 
+* | commit 41fa19ec93760658785b6e58590f8b5294f2e3cc
+|/  Author: Francis-Halloun <Francishalloun@gmail.com>
+|   Date:   Fri Jan 24 19:47:17 2025 +0200
+|   
+|       fix virtual d'tors
+|   
+|    Events/Encounter.h    | 16 +++++++++++-----
+|    Events/Event.h        |  4 ++--
+|    Events/SpecialEvent.h | 17 ++++++++++-------
+|    MatamStory.cpp        |  3 +--
+|    4 files changed, 24 insertions(+), 16 deletions(-)
+| 
+* commit a7a2dc34c9de249abe5cc946ff72f16afc58fe94
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 18:44:49 2025 +0200
+| 
+|     implement MatamStory Constructor, and fix helper functions signature
+| 
+|  MatamStory.cpp | 54 ++++++++++++++++++++++++------------------------------
+|  MatamStory.h   |  9 +++++----
+|  2 files changed, 29 insertions(+), 34 deletions(-)
+| 
+* commit 072e0c1fb25808b47ad0fb704c394360aa592192
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 06:31:39 2025 +0200
+| 
+|     fix includes in Encounter.h
+| 
+|  Events/Encounter.cpp | 0
+|  1 file changed, 0 insertions(+), 0 deletions(-)
+| 
+* commit 99df528c36c2c737033b6c8b58b78d4fad506c52
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 06:23:32 2025 +0200
+| 
+|     fix virtual function override keyword
+| 
+|  Events/Event.cpp        | 11 -----------
+|  Events/Event.h          |  4 ++--
+|  Events/SpecialEvent.cpp |  4 ++--
+|  Events/SpecialEvent.h   |  6 +++---
+|  4 files changed, 7 insertions(+), 18 deletions(-)
+| 
+* commit c7e5b55887d8a36d90ef3d610e3f05d23eba520a
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 06:11:08 2025 +0200
+| 
+|     fix string parsing
+| 
+|  MatamStory.cpp | 4 ++--
+|  1 file changed, 2 insertions(+), 2 deletions(-)
+| 
+* commit dbb3400a7de2bb0627041dff91c34a45ddbf7c42
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 06:06:36 2025 +0200
+| 
+|     fix create() function in event factory
+| 
+|  MatamStory.cpp | 2 ++
+|  1 file changed, 2 insertions(+)
+| 
+* commit 6ec1edf34e6e575956f505244303381f21b6e499
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 06:01:43 2025 +0200
+| 
+|     fix include issues
+| 
+|  MatamStory.cpp | 12 ++++++------
+|  MatamStory.h   |  1 +
+|  2 files changed, 7 insertions(+), 6 deletions(-)
+| 
+* commit b7f05ad427fee31ba402714704922f71cafba700
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 05:44:41 2025 +0200
+| 
+|     implement playTurn() function
+| 
+|  MatamStory.cpp | 18 ++++++++++++++----
+|  MatamStory.h   |  2 +-
+|  2 files changed, 15 insertions(+), 5 deletions(-)
+| 
+* commit 8b139d9f7ca40fb735f4b7dda33af959a3a77b94
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 05:00:52 2025 +0200
+| 
+|     implement Event class funcs
+| 
+|  Events/Event.cpp | 7 ++++++-
+|  Events/Event.h   | 4 ++--
+|  2 files changed, 8 insertions(+), 3 deletions(-)
+| 
+* commit a4c8e810e31220e015227d093c9da1bd915a1449
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 04:59:46 2025 +0200
+| 
+|     add Event.cpp, (Event cant be an interface, it is passed as an obj to the printing funcs in utilities)
+| 
+|  Events/Event.cpp | 6 ++++++
+|  1 file changed, 6 insertions(+)
+| 
+* commit 70ba88a1e28b4d7b7f7f3b2f1c09f3ad3d66c2f6
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 04:45:45 2025 +0200
+| 
+|     implement playRound() func
+| 
+|  MatamStory.cpp | 13 +++++++++++--
+|  MatamStory.h   |  2 ++
+|  2 files changed, 13 insertions(+), 2 deletions(-)
+| 
+* commit fe448e7aa56990f2dce6f077813295fb668d2515
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 04:32:57 2025 +0200
+| 
+|     implement function isKnocked() for Player
+| 
+|  Players/Player.cpp | 4 ++++
+|  Players/Player.h   | 1 +
+|  2 files changed, 5 insertions(+)
+| 
+* commit df45044a90c40767f1fff23b2149f0a5584e8826
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 04:27:34 2025 +0200
+| 
+|     implement play() function
+| 
+|  MatamStory.cpp | 12 +++++++++++-
+|  1 file changed, 11 insertions(+), 1 deletion(-)
+| 
+* commit 7ddf459107640cf30a40a17a0d7b7bb13f1d4b76
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 04:04:35 2025 +0200
+| 
+|     coding conventions
+| 
+|  MatamStory.cpp | 20 +++++++-------------
+|  1 file changed, 7 insertions(+), 13 deletions(-)
+| 
+* commit 142daf718d4ec3db14dd8db67b605a3582255dc2
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 04:03:31 2025 +0200
+| 
+|     implement isGameOver() function
+| 
+|  MatamStory.cpp | 23 ++++++++++++++++++++++-
+|  1 file changed, 22 insertions(+), 1 deletion(-)
+| 
+* commit cae0e5dd38135d0442ac549d8cbc84f71f15b557
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 03:47:57 2025 +0200
+| 
+|     implement check_winner function
+| 
+|  MatamStory.cpp | 18 +++++++++++++++++-
+|  MatamStory.h   |  2 +-
+|  2 files changed, 18 insertions(+), 2 deletions(-)
+| 
+* commit 01e366a1a314aa0c5f874a1b52ef2925d2dc20db
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 03:34:59 2025 +0200
+| 
+|     enfore that the game has only 3-6 players
+| 
+|  MatamStory.cpp | 8 ++++++--
+|  1 file changed, 6 insertions(+), 2 deletions(-)
+| 
+* commit 6d04b0488d95ad88a54116864cca2cd5a7c89a7f
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 03:29:03 2025 +0200
+| 
+|     implement updateLeaderBoard function
+| 
+|  MatamStory.cpp | 17 +++++++++++++++++
+|  1 file changed, 17 insertions(+)
+| 
+* commit f6455c29ab46e492e3768aa92dd7e8900917d44d
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 03:26:16 2025 +0200
+| 
+|     implement operator< and operator> for player
+| 
+|  Players/Player.cpp | 18 ++++++++++++++++++
+|  Players/Player.h   |  4 ++++
+|  2 files changed, 22 insertions(+)
+| 
+* commit f7a9364255469f1fff0786c96b52327f20d1ff41
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 03:11:15 2025 +0200
+| 
+|     fix comments
+| 
+|  MatamStory.h | 2 +-
+|  1 file changed, 1 insertion(+), 1 deletion(-)
+| 
+* commit a80c5f475f261963855cb027b151ea33d9113c7b
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 03:05:06 2025 +0200
+| 
+|     implement extractPackInformation function
+| 
+|  MatamStory.cpp | 46 ++++++++++++++++++++++++++++++++++++++++++----
+|  MatamStory.h   |  2 +-
+|  2 files changed, 43 insertions(+), 5 deletions(-)
+| 
+* commit 23b86ed678788fe646811c0e439f6532c6a7679e
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 02:50:21 2025 +0200
+| 
+|     fix syntax error in testing.cpp
+| 
+|  testing.cpp | 9 +++++----
+|  1 file changed, 5 insertions(+), 4 deletions(-)
+| 
+* commit 7d0bda474c13a9c24b6fe6b9c9dead0d684d0a89
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 02:49:40 2025 +0200
+| 
+|     update initEvents func
+| 
+|  MatamStory.cpp | 19 ++++++++++++++++---
+|  MatamStory.h   |  6 ++++--
+|  2 files changed, 20 insertions(+), 5 deletions(-)
+| 
+* commit 694458b3fd95f441e06c6442e7bc0697ee861df6
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 01:32:16 2025 +0200
+| 
+|     implement initEvents function, but without pack
+| 
+|  MatamStory.cpp | 11 ++++++++---
+|  1 file changed, 8 insertions(+), 3 deletions(-)
+| 
+* commit f4e3d68295258583b4447aa158c1f528ddd6de9e
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Fri Jan 24 01:24:05 2025 +0200
+| 
+|     implemebt ALL functions that help with checking the validity of the event file input
+| 
+|  MatamStory.cpp | 155 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+|  MatamStory.h   |  10 +++-
+|  2 files changed, 164 insertions(+), 1 deletion(-)
+| 
+* commit 9f87d23b4217bc3dad33d920b060b13a75e9fc61
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 22:22:09 2025 +0200
+| 
+|     implement Event Factroy design
+| 
+|  MatamStory.cpp | 33 +++++++++++++++++++++++++++++++--
+|  MatamStory.h   | 27 +++++++++++++++++++++++++++
+|  2 files changed, 58 insertions(+), 2 deletions(-)
+| 
+* commit 3788463124644bddb5c9e39f9cf0879a9c796609
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 20:25:43 2025 +0200
+| 
+|     add ctors for Encounter class and for SpecialEvent class
+| 
+|  Events/Encounter.cpp  | 18 ++++++++++++++----
+|  Events/Encounter.h    | 16 ++++++++++++++--
+|  Events/SpecialEvent.h |  7 +++++++
+|  3 files changed, 35 insertions(+), 6 deletions(-)
+| 
+* commit 5e40407072411f51687f30cc6ad58a3fcc0299f9
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 19:59:18 2025 +0200
+| 
+|     fix player file info extraction
+| 
+|  MatamStory.cpp | 12 +++++-------
+|  1 file changed, 5 insertions(+), 7 deletions(-)
+| 
+* commit 40679adbe239ff68061cf66cf20da4323588f76a
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 19:49:03 2025 +0200
+| 
+|     fix player factory
+| 
+|  MatamStory.cpp | 58 +++++++++++++++++++++++++++++++++++---------------------
+|  MatamStory.h   | 18 +++++++++++++-----
+|  2 files changed, 49 insertions(+), 27 deletions(-)
+| 
+* commit 5fecba6642d96433521969864de7770cc7c0fb85
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 19:30:30 2025 +0200
+| 
+|     fix Player constructor
+| 
+|  Players/Player.cpp | 13 ++++++++-----
+|  Players/Player.h   | 11 ++++++-----
+|  2 files changed, 14 insertions(+), 10 deletions(-)
+| 
+* commit 1cc2698b61d732947a2bafc69042110458e7eedf
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 18:56:05 2025 +0200
+| 
+|     eradicate code that does not follow the coding convensions of object orinedted programming!
+| 
+|  Players/Job.cpp | 13 -------------
+|  Players/Job.h   |  8 ++------
+|  2 files changed, 2 insertions(+), 19 deletions(-)
+| 
+* commit 59662eefb7d62099af4748e265f6601e0f6aa572
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 18:48:23 2025 +0200
+| 
+|     fix includes...
+| 
+|  Players/Player.cpp | 1 +
+|  1 file changed, 1 insertion(+)
+| 
+* commit 96fd3b8cca6544d2c8c07770a677502271218f74
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 18:30:48 2025 +0200
+| 
+|     extract info from players file
+| 
+|  MatamStory.cpp | 36 +++++++++++++++++++++++++++++++++++-
+|  MatamStory.h   | 19 ++++++++-----------
+|  2 files changed, 43 insertions(+), 12 deletions(-)
+| 
+* commit 4f585f72642b52b79c2e09c35a369dae09bbcb0c
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 18:03:09 2025 +0200
+| 
+|     fix circular includes, fix functions declarations
+| 
+|  MatamStory.cpp      | 44 ++++++++++++++++++++++++++------------------
+|  MatamStory.h        | 18 ++++++++++++++++--
+|  Players/Character.h |  2 +-
+|  Players/Job.h       |  1 -
+|  Players/Player.h    |  7 +++++--
+|  5 files changed, 48 insertions(+), 24 deletions(-)
+| 
+* commit b9379658cd05fafa4ddb37d4aef4bab2b64ca606
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 04:03:37 2025 +0200
+| 
+|     add neccesary libraries
+| 
+|  MatamStory.cpp | 4 ++--
+|  1 file changed, 2 insertions(+), 2 deletions(-)
+| 
+* commit c39e7504ce8a5cdd8dcbd1e6a370f809bbedf16b
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Thu Jan 23 03:53:34 2025 +0200
+| 
+|     fix merge conflicts
+| 
+|  MatamStory.cpp | 22 ++++++++++++++++++++++
+|  MatamStory.h   |  4 +++-
+|  testing.cpp    |  1 +
+|  3 files changed, 26 insertions(+), 1 deletion(-)
+| 
+* commit 5d9284d3f85b2f89445ae35a4af3157dee516926
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 03:48:57 2025 +0200
+| 
+|     add helper function to check validity of files
+| 
+|  MatamStory.cpp | 71 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+|  MatamStory.h   | 24 ++++++++++++-------
+|  2 files changed, 87 insertions(+), 8 deletions(-)
+| 
+* commit 359a4c7f4ab254fb1cc3dfda5f846d9a0ab86b96
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 02:23:23 2025 +0200
+| 
+|     test commit
+| 
+|  Events/Encounter.h | 3 +--
+|  Events/Event.h     | 2 ++
+|  2 files changed, 3 insertions(+), 2 deletions(-)
+| 
+* commit 9f19bd5b4071713eb979156e6c9d743974e472a2
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 02:08:04 2025 +0200
+| 
+|     fix const correctness errors
+| 
+|  Events/Event.h  | 2 +-
+|  Players/Job.cpp | 2 +-
+|  Players/Job.h   | 5 ++---
+|  3 files changed, 4 insertions(+), 5 deletions(-)
+| 
+* commit 7acd413d485121dd7b680cbbc0e97c55839ced50
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Thu Jan 23 01:26:42 2025 +0200
+| 
+|     implement applyEvent for Encounter class, fix conflicts
+| 
+|  Events/Encounter.cpp | 23 ++++++++++++++---------
+|  Events/Encounter.h   |  7 +++++--
+|  Players/Job.cpp      | 11 +++++++++++
+|  Players/Job.h        |  7 +++++--
+|  Players/Player.cpp   | 17 ++++++++---------
+|  Players/Player.h     | 11 ++++++-----
+|  6 files changed, 49 insertions(+), 27 deletions(-)
+| 
+* commit f07fc5406819892b7ee80bc3d1cca0b3eb06610b
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Thu Jan 23 00:09:51 2025 +0200
+| 
+|     fix merge conflicts
+| 
+|  Events/Encounter.cpp | 12 ++++++++++++
+|  Events/Encounter.h   |  2 ++
+|  Events/Event.h       | 15 ++++++---------
+|  Players/Job.h        |  2 ++
+|  Players/Player.cpp   | 41 +++++++++++++++++++++++++++++++++++++----
+|  Players/Player.h     | 15 +++++++++++++--
+|  6 files changed, 72 insertions(+), 15 deletions(-)
+| 
+* commit 6361a1b2f397a22d3f2f92a6a4a41eb2d8c19c24
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Thu Jan 23 00:17:47 2025 +0200
+| 
+|     add player, event, and leaderboard containers in matamStory class
+| 
+|  MatamStory.h | 25 +++++++++++++++----------
+|  1 file changed, 15 insertions(+), 10 deletions(-)
+| 
+* commit 11fb8c6c60f33c3d33c3c79957882cc76b70e186
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Wed Jan 22 23:40:16 2025 +0200
+| 
+|     implement applyEvent for potions merchant
+| 
+|  Events/SpecialEvent.cpp |  8 ++++++++
+|  Players/Character.cpp   | 40 +++++++++++++++++++++++++++++++++++++---
+|  Players/Character.h     | 10 +++++++++-
+|  Players/Player.cpp      | 16 +++++++++++++++-
+|  Players/Player.h        |  4 +++-
+|  5 files changed, 72 insertions(+), 6 deletions(-)
+| 
+* commit f14136b506bb0409e31e3eba408110d7f31bcd43
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Wed Jan 22 22:50:09 2025 +0200
+| 
+|     implement applyEvent for solar eclipse.
+| 
+|  Players/Job.cpp    | 14 +++++++++++++-
+|  Players/Job.h      | 15 ++++++++++++++-
+|  Players/Player.cpp | 11 ++++++++++-
+|  Players/Player.h   |  6 +++++-
+|  4 files changed, 42 insertions(+), 4 deletions(-)
+| 
+* commit 02931694478b95936d11287a4579da9cb8dcc39c
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Wed Jan 22 21:19:47 2025 +0200
+| 
+|     add applyEvent for Special Events
+| 
+|  Events/Event.h        | 4 ++--
+|  Events/SpecialEvent.h | 5 ++++-
+|  2 files changed, 6 insertions(+), 3 deletions(-)
+| 
+* commit 224e0cfca874a0b18b14042ad7ca174b321d3601
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Wed Jan 22 21:09:11 2025 +0200
+| 
+|     testing a commit
+| 
+|  MatamStory.h | 2 +-
+|  1 file changed, 1 insertion(+), 1 deletion(-)
+| 
+* commit d4733876e6dd9a3dd1a35dcaf76ba29162eb226d
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Wed Jan 22 20:52:16 2025 +0200
+| 
+|     implement proper factory
+| 
+|  MatamStory.cpp | 22 +++++++++++-----------
+|  MatamStory.h   |  2 +-
+|  testing.cpp    |  6 +++---
+|  3 files changed, 15 insertions(+), 15 deletions(-)
+| 
+* commit 2e884bf55a42c3a18354a1419f187a33aeba6deb
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Wed Jan 22 18:33:58 2025 +0200
+| 
+|     implement player factory
+| 
+|  CMakeLists.txt       |  45 +++++++++++++
+|  Events/Encounter.cpp |  25 +++----
+|  Events/Encounter.h   |  24 ++++---
+|  Events/Event.h       |   2 +-
+|  MatamStory.cpp       |  44 ++++++++++--
+|  MatamStory.h         |  13 ++++
+|  Players/Player.cpp   |   4 +-
+|  Players/Player.h     |   7 +-
+|  UML_HW4.drawio       | 179 +++++++++++++++++++++++++------------------------
+|  testing.cpp          |  35 ++++++++++
+|  10 files changed, 259 insertions(+), 119 deletions(-)
+| 
+* commit cea77ad877a44e0d4b10b7d97fc89ffd3392a2d6
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Tue Jan 21 22:43:17 2025 +0200
+| 
+|     add applyEvent()
+| 
+|  Events/Encounter.h      |  1 +
+|  Events/Event.h          |  3 ++-
+|  Events/SpecialEvent.cpp | 12 +++++++++++-
+|  Events/SpecialEvent.h   | 11 ++++++-----
+|  4 files changed, 20 insertions(+), 7 deletions(-)
+| 
+* commit 5347126635b096f1bab12d7f139a2359d58e577d
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Tue Jan 21 21:25:24 2025 +0200
+| 
+|     add getDescription for Encounter
+| 
+|  Events/Encounter.cpp    | 35 +++++++++++++++++++++++++++++++++++
+|  Events/Encounter.h      | 29 +++++++++++++++++++----------
+|  Events/SpecialEvent.cpp |  1 +
+|  3 files changed, 55 insertions(+), 10 deletions(-)
+| 
+* commit bbb6a641ece7fecb418f69788f2a973d6d7dd785
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Tue Jan 21 20:40:43 2025 +0200
+| 
+|     add #pragma once in all .h files
+| 
+|  Events/Encounter.h    | 2 ++
+|  Events/Event.h        | 4 ++++
+|  Events/SpecialEvent.h | 2 ++
+|  3 files changed, 8 insertions(+)
+| 
+* commit d9e48d4e29eaaf07b6b052b9a9cfddff4b6ec516
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Tue Jan 21 20:35:57 2025 +0200
+| 
+|     add all Event classes: Event, Encounter, SpecialEvent
+| 
+|  Events/Encounter.cpp    |  0
+|  Events/Encounter.h      | 22 ++++++++++++++++++++++
+|  Events/Event.h          |  2 +-
+|  Events/SpecialEvent.cpp |  0
+|  Events/SpecialEvent.h   | 14 ++++++++++++++
+|  Players/Job.h           |  2 ++
+|  6 files changed, 39 insertions(+), 1 deletion(-)
+| 
+* commit 193be81177cc141f43d23b956c4dca3d612bb7f5
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Tue Jan 21 12:09:40 2025 +0200
+| 
+|     Add empty MatamStory to UML_HW4.drawio
+| 
+|  UML_HW4.drawio | 152 +++++++++++++++++++++++++++++++------------------------
+|  1 file changed, 87 insertions(+), 65 deletions(-)
+| 
+* commit 8c637093edb1d22c86904b08421ec5a01c0d0d03
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Tue Jan 21 01:45:46 2025 +0200
+| 
+|     Reformat Code
+| 
+|  Players/Character.h |  3 ++-
+|  Players/Job.cpp     |  6 ++++--
+|  Players/Job.h       | 12 ++++++++----
+|  Players/Player.cpp  | 31 ++++++++++++++++---------------
+|  Players/Player.h    |  8 ++++----
+|  UML_HW4.drawio      |  4 ++--
+|  6 files changed, 36 insertions(+), 28 deletions(-)
+| 
+* commit 601e193cbfbf24e0d1a46b0e0f0a36c75c2a12dc
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Tue Jan 21 01:32:29 2025 +0200
+| 
+|     Implement getDescription, Use unique_ptr, create STATS_TEST function for self testing.
+| 
+|  Players/Player.cpp | 18 +++++++++++++-----
+|  Players/Player.h   | 13 ++++++++-----
+|  2 files changed, 21 insertions(+), 10 deletions(-)
+| 
+* commit f02cc806a7b57609c260ced040b497bd5c60e828
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Tue Jan 21 00:05:49 2025 +0200
+| 
+|     Add Characters: Responsible, RiskTaking. Implement getCharacterName()
+| 
+|  Players/Character.cpp | 11 +++++++++++
+|  Players/Character.h   | 14 +++++++++++++-
+|  Players/Job.cpp       |  5 ++++-
+|  Players/Job.h         |  1 -
+|  4 files changed, 28 insertions(+), 3 deletions(-)
+| 
+* commit 5602e388408bbcedf6cc6af10012ba814c15895b
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Mon Jan 20 23:51:46 2025 +0200
+| 
+|     implement getJobName
+| 
+|  Players/Job.cpp    | 11 +++++++++++
+|  Players/Job.h      | 13 +++++++++----
+|  Players/Player.cpp | 10 ++++++++++
+|  Players/Player.h   |  1 +
+|  4 files changed, 31 insertions(+), 4 deletions(-)
+| 
+* commit 4c0094e6983b8fce20e26cd98b56093abbd74ed1
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Mon Jan 20 20:44:48 2025 +0200
+| 
+|     revert main from previous commit
+| 
+|  main.cpp | 32 ++++++++++++++++++++++++++++----
+|  1 file changed, 28 insertions(+), 4 deletions(-)
+| 
+* commit 686493bf4bad485269c2613760b02dd298f827c8
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Mon Jan 20 20:39:41 2025 +0200
+| 
+|     add player default values & Warrior default values & Archer default values
+| 
+|  Players/Job.cpp    | 25 +++++++++++++++++++++++++
+|  Players/Job.h      | 26 +++++++++++++++++++++++---
+|  Players/Player.cpp |  5 +++++
+|  Players/Player.h   |  6 +++++-
+|  main.cpp           | 30 +++---------------------------
+|  5 files changed, 61 insertions(+), 31 deletions(-)
+| 
+* commit 3c47d4a012268ad210b95707b8a9392b6cc462b8
+| Author: Raghd <raghd.boulos@gmail.com>
+| Date:   Mon Jan 20 17:20:20 2025 +0200
+| 
+|     add UML_HW4.drawio base concept
+| 
+|  UML_HW4.drawio | 344 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+|  1 file changed, 344 insertions(+)
+| 
+* commit 244aa040cbcb5c0e2ed12333df7239b9d01b3762
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Sun Jan 19 21:18:20 2025 +0200
+| 
+|     add classes Job and Character
+| 
+|  Players/Character.cpp |  0
+|  Players/Character.h   |  6 ++++++
+|  Players/Job.cpp       |  0
+|  Players/Job.h         | 14 ++++++++++++++
+|  Players/Player.h      |  5 ++++-
+|  5 files changed, 24 insertions(+), 1 deletion(-)
+| 
+* commit 0e9c92562c69b69f20ec877ed419b106a1c2cf2c
+| Author: Francis-Halloun <Francishalloun@gmail.com>
+| Date:   Sun Jan 19 21:01:55 2025 +0200
+| 
+|     Implement getters for class Player
+| 
+|  Players/Player.cpp | 26 ++++++++++++++++++++++++++
+|  Players/Player.h   |  8 ++++++++
+|  2 files changed, 34 insertions(+)
+| 
+* commit 36e0a570a1ae4093ddf45c2cac7bd6665f8ac175
+| Author: Yinon Goldshtein <yinongold@gmail.com>
+| Date:   Wed Jan 8 19:52:22 2025 +0200
+| 
+|     updated course number in README
+| 
+|  README.md | 2 +-
+|  1 file changed, 1 insertion(+), 1 deletion(-)
+| 
+* commit 11db499619ae45b95224312022c5e0459653edcd
+| Author: Egbaria Mohammad-Baraa <102754795+EgbariaMohammad@users.noreply.github.com>
+| Date:   Wed Jan 8 19:48:30 2025 +0200
+| 
+|     Update README.md
+| 
+|  README.md | 4 ++--
+|  1 file changed, 2 insertions(+), 2 deletions(-)
+| 
+* commit 89b5f6299cabd5cfeb30a0873786055da6280436
+  Author: Yinon Goldshtein <yinongold@gmail.com>
+  Date:   Tue Jan 7 01:02:53 2025 +0200
+  
+      initial commit
+  
+   Events/Event.h       |  14 +++++
+   MatamStory.cpp       |  74 +++++++++++++++++++++++++
+   MatamStory.h         |  55 +++++++++++++++++++
+   Players/Player.h     |  51 +++++++++++++++++
+   README.md            |   7 +++
+   Utilities.cpp        | 117 +++++++++++++++++++++++++++++++++++++++
+   Utilities.h          | 146 +++++++++++++++++++++++++++++++++++++++++++++++++
+   main.cpp             |  40 ++++++++++++++
+   tests/test1.events   |   5 ++
+   tests/test1.expected |  96 ++++++++++++++++++++++++++++++++
+   tests/test1.players  |   3 +
+   tests/test2.events   |   4 ++
+   tests/test2.expected |   1 +
+   tests/test2.players  |   3 +
+   tests/test3.events   |   5 ++
+   tests/test3.expected |   1 +
+   tests/test3.players  |   2 +
+   17 files changed, 624 insertions(+)
